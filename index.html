@@ -1258,6 +1258,46 @@
       }
     }
   </style>
+
+<style id="dsw-value-flip-style">
+  /* Flip and pointer tilt use separate layers so their transforms do not conflict. */
+  .dsw-care-values .dsw-value-flip{min-width:0;perspective:1400px;}
+  .dsw-care-values .dsw-value-tilt{height:100%;transform-style:preserve-3d;transition:transform .25s ease;}
+  .dsw-care-values .dsw-value-inner{
+    height:100%;display:grid;transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.4,1.25,.3,1);
+  }
+  .dsw-care-values .dsw-value-flip.is-flipped .dsw-value-inner{transform:rotateY(180deg);}
+  .dsw-care-values .dsw-value-face{
+    grid-area:1 / 1;width:100%;height:100%;min-height:330px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    transform:translateZ(1px);
+  }
+  .dsw-care-values .dsw-value-face-back{transform:rotateY(180deg) translateZ(1px);}
+  .dsw-care-values .dsw-value-face[aria-hidden="true"]{pointer-events:none;}
+  .dsw-care-values .dsw-value-controls{
+    display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:22px;
+  }
+  .dsw-care-values .dsw-value-position{color:var(--values-muted);font-size:13px;letter-spacing:.08em;}
+  .dsw-care-values .dsw-value-controls button{
+    min-height:44px;padding:10px 16px;border:1px solid var(--values-line);
+    border-radius:999px;background:var(--values-bg);color:var(--values-ink);
+    font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .dsw-care-values .dsw-value-controls button:hover{border-color:var(--values-gold);}
+  .dsw-care-values .dsw-value-controls button:focus-visible{
+    outline:2px solid var(--values-gold);outline-offset:4px;
+  }
+  @media(max-width:900px){
+    .dsw-care-values .dsw-value-face{min-height:300px;}
+    .dsw-care-values .dsw-value-controls{justify-content:center;gap:10px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .dsw-care-values .dsw-value-inner,
+    .dsw-care-values .dsw-value-tilt{transition:none !important;}
+  }
+</style>
+
 </head>
 <body>
 <script>
@@ -1407,30 +1447,16 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
   </div>
 </section>
 
-<section class="dsw-care-values" aria-labelledby="dsw-values-heading">
-  <p class="dsw-values-kicker">THE SUWON · CARE</p>
-  <h2 class="dsw-values-title" id="dsw-values-heading">세심하게 살피고,<br>따뜻하게 함께합니다.</h2>
-  <p class="dsw-values-intro">어르신의 건강부터 즐거운 일상, 가족의 안심까지.<br>더수원이 소중히 지키는 돌봄의 약속입니다.</p>
-  <div class="dsw-values-grid">
-    <article class="dsw-value-item">
-      <div class="dsw-value-top"><span class="dsw-value-number">01 · HEALTH</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19Z"/><path d="M10 20h6l3-6 4 12 3-6h5"/></svg></div>
-      <h3>건강을 살피는<br>세심한 돌봄</h3>
-      <p>작은 변화도 놓치지 않도록.<br>어르신의 상태를 살피고 필요한 간호와 건강관리를 돕습니다.</p>
-      <div class="dsw-value-detail">건강 확인 · 영양 관리 · 투약 관리 · 병원 연계</div>
-    </article>
-    <article class="dsw-value-item">
-      <div class="dsw-value-top"><span class="dsw-value-number">02 · DAILY LIFE</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div>
-      <h3>함께해서 더 즐거운<br>어르신의 하루</h3>
-      <p>좋아하는 활동을 함께하며.<br>다양한 프로그램과 만남으로 일상에 웃음과 활력을 더합니다.</p>
-      <div class="dsw-value-detail">인지 활동 · 음악 활동 · 원예 활동 · 생신잔치</div>
-    </article>
-    <article class="dsw-value-item">
-      <div class="dsw-value-top"><span class="dsw-value-number">03 · FAMILY</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7h26v19H19l-8 7v-7H7Z"/><path d="M20 22s-8-4-8-9a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 5-8 9-8 9Z"/></svg></div>
-      <h3>가족에게 전하는<br>안심과 소식</h3>
-      <p>떨어져 있어도 마음은 가까이.<br>어르신의 일상을 나누고 보호자의 이야기에 귀 기울입니다.</p>
-      <div class="dsw-value-detail">보호자 상담 · 가정통신문 · 일상 사진 공유</div>
-    </article>
-  </div>
+<section class="dsw-care-values" id="dsw-care-values" aria-labelledby="dsw-values-heading">
+<p class="dsw-values-kicker">THE SUWON · CARE</p>
+<h2 class="dsw-values-title" id="dsw-values-heading">세심하게 살피고,<br>따뜻하게 함께해요.</h2>
+<p class="dsw-values-intro">어르신의 건강부터 즐거운 일상, 가족의 안심까지.<br>더수원이 소중히 지키는 돌봄의 약속이에요.</p>
+<div class="dsw-values-grid">
+<article class="dsw-value-flip" aria-label="돌봄 안내 1"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">01 · HEALTH</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19Z"/><path d="M10 20h6l3-6 4 12 3-6h5"/></svg></div><h3>체계적인<br>맞춤 건강관리</h3><p>작은 변화도 놓치지 않도록.<br>어르신의 건강과 식사, 일상의 변화를 세심하게 살펴요.</p><div class="dsw-value-detail">정기 건강 확인 · 식사·영양 관리 · 건강 상태 관찰</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">01 · NURSING</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19Z"/><path d="M10 20h6l3-6 4 12 3-6h5"/></svg></div><h3>곁에서 살피는<br>전문 간호 서비스</h3><p>매일의 건강을 더 세심하게.<br>투약 관리와 필요한 간호로 어르신의 편안한 생활을 도와요.</p><div class="dsw-value-detail">투약 관리 · 상처 처치 · 응급 상황 대응</div></div></div></div></article>
+<article class="dsw-value-flip" aria-label="돌봄 안내 2"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">02 · COGNITION</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div><h3>배우는 즐거움,<br>맞춤 인지 활동</h3><p>익숙한 기억을 나누고 새로운 것을 배우며.<br>어르신에게 맞는 활동으로 즐거운 자극을 더해요.</p><div class="dsw-value-detail">그림 그리기 · 회상 활동 · 인지 놀이</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">02 · DAILY LIFE</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div><h3>함께해서 더 즐거운<br>어르신의 하루</h3><p>노래하고, 가꾸고, 함께 축하하며.<br>다양한 프로그램과 만남으로 일상에 웃음을 더해요.</p><div class="dsw-value-detail">음악 활동 · 원예 활동 · 생신잔치</div></div></div></div></article>
+<article class="dsw-value-flip" aria-label="돌봄 안내 3"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">03 · MEDICAL SUPPORT</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7h26v19H19l-8 7v-7H7Z"/><path d="M20 22s-8-4-8-9a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 5-8 9-8 9Z"/></svg></div><h3>필요할 때 이어지는<br>병원 연계 지원</h3><p>진료가 필요한 순간에도 함께.<br>병원 이용과 건강 확인을 돕고 필요한 돌봄을 이어가요.</p><div class="dsw-value-detail">진료 동행 · 정기 검진 · 응급 상황 대응</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">03 · FAMILY</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7h26v19H19l-8 7v-7H7Z"/><path d="M20 22s-8-4-8-9a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 5-8 9-8 9Z"/></svg></div><h3>가족에게 전하는<br>안심과 소식</h3><p>떨어져 있어도 마음은 가까이.<br>어르신의 일상을 나누고 보호자의 이야기에 귀 기울여요.</p><div class="dsw-value-detail">보호자 상담 · 가정통신문 · 일상 사진 공유</div></div></div></div></article>
+</div>
+<div class="dsw-value-controls" aria-label="돌봄 카드 전환"><span class="dsw-value-position" aria-label="현재 카드 묶음">1 / 2</span><button type="button" class="dsw-value-next">다음 카드 <span aria-hidden="true">→</span></button><button type="button" class="dsw-value-pause" aria-pressed="false">자동 전환 멈춤</button></div>
 </section>
 
 
@@ -1743,5 +1769,87 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
     })();
   })();
 </script>
+
+<script id="dsw-value-flip-script">
+(function () {
+  const section = document.getElementById('dsw-care-values');
+  if (!section || section.dataset.flipReady) return;
+  section.dataset.flipReady = 'true';
+  const cards = Array.from(section.querySelectorAll('.dsw-value-flip'));
+  const next = section.querySelector('.dsw-value-next');
+  const pause = section.querySelector('.dsw-value-pause');
+  const position = section.querySelector('.dsw-value-position');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let flipped = false;
+  let paused = false;
+  let hovered = false;
+  let focused = false;
+  let timer = null;
+  const interval = 4000;
+
+  function advance() {
+    flipped = !flipped;
+    cards.forEach(function (card) {
+      card.classList.toggle('is-flipped', flipped);
+      card.querySelectorAll('.dsw-value-face').forEach(function (face, i) {
+        face.setAttribute('aria-hidden', String(i !== (flipped ? 1 : 0)));
+      });
+    });
+    position.textContent = flipped ? '2 / 2' : '1 / 2';
+  }
+
+  function sync() {
+    if (timer !== null) window.clearInterval(timer);
+    timer = null;
+    pause.hidden = reduced.matches;
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.textContent = paused ? '자동 전환 재생' : '자동 전환 멈춤';
+    if (!paused && !hovered && !focused && !document.hidden && !reduced.matches) {
+      timer = window.setInterval(advance, interval);
+    }
+  }
+
+  next.addEventListener('click', function () { advance(); sync(); });
+  pause.addEventListener('click', function () { paused = !paused; sync(); });
+  section.addEventListener('mouseenter', function () {
+    if (finePointer.matches) { hovered = true; sync(); }
+  });
+  section.addEventListener('mouseleave', function () { hovered = false; sync(); });
+  section.addEventListener('focusin', function () { focused = true; sync(); });
+  section.addEventListener('focusout', function (event) {
+    if (!section.contains(event.relatedTarget)) { focused = false; sync(); }
+  });
+  document.addEventListener('visibilitychange', sync);
+
+  cards.forEach(function (card) {
+    const tilt = card.querySelector('.dsw-value-tilt');
+    let frame = null;
+    function resetTilt() {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      frame = null;
+      tilt.style.transform = '';
+    }
+    card.addEventListener('mousemove', function (event) {
+      if (reduced.matches || !finePointer.matches) return;
+      const rect = card.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - .5) * 2;
+      const y = ((event.clientY - rect.top) / rect.height - .5) * 2;
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(function () {
+        tilt.style.transform = 'rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg)';
+        frame = null;
+      });
+    });
+    card.addEventListener('mouseleave', resetTilt);
+    reduced.addEventListener('change', resetTilt);
+    finePointer.addEventListener('change', resetTilt);
+  });
+  reduced.addEventListener('change', sync);
+  finePointer.addEventListener('change', function () { hovered = false; sync(); });
+  sync();
+}());
+</script>
+
 </body>
 </html>
