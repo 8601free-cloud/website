@@ -1,3 +1,9 @@
+/* 로고 주소 설정: 실제 헤더는 이 layout.js에서 생성됩니다. */
+const DSW_BRAND_ASSETS = Object.freeze({
+  dayLogo: '/logo.png',
+  nightLogo: '/샴페인 골드 더수원 로고.png'
+});
+
 function initLayout() {
   const openBtn = document.getElementById('careOpenLocationMenu');
   const menu = document.getElementById('careLocationMenu');
@@ -894,13 +900,16 @@ function injectCareAssessmentMarkup() {
         </div>
       </div>
 
-      <button
-        id="dswCareReset"
-        class="dsw-care-reset"
-        type="button"
-      >
-        돌봄 유형 다시 확인
-      </button>
+      <button id="dswCareReset" class="dsw-care-reset" type="button" aria-label="돌봄 유형 다시 확인" aria-haspopup="dialog">
+  <span class="dsw-care-reset-icon" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none"><path d="M16 26S5 19.5 5 12.5a6 6 0 0 1 11-3 6 6 0 0 1 11 3C27 19.5 16 26 16 26Z"/><path d="M10 16h4l2-4 2.5 8 2-4H24"/></svg>
+  </span>
+  <span class="dsw-care-reset-copy">
+    <span class="dsw-care-reset-kicker">THE SUWON CARE</span>
+    <span class="dsw-care-reset-title">돌봄 유형 다시 확인</span>
+  </span>
+  <svg class="dsw-care-reset-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+</button>
     `
   );
 }
@@ -1313,14 +1322,22 @@ document.addEventListener(
               class="site-brand"
               aria-label="더수원 홈으로 이동"
             >
-              <img
-                src="/logo.png"
-                alt="더수원 로고"
-                class="site-brand-logo"
-                width="72"
-                height="72"
-                decoding="async"
-              >
+              
+              <span class="dsw-logo-pair">
+                <img
+                  src="${DSW_BRAND_ASSETS.dayLogo}"
+                  alt="더수원 로고"
+                  class="site-brand-logo dsw-logo-day"
+                  width="72" height="72" decoding="async"
+                >
+                <img
+                  src="${DSW_BRAND_ASSETS.nightLogo}"
+                  alt="더수원 로고"
+                  class="site-brand-logo dsw-logo-night"
+                  width="72" height="72" decoding="async"
+                  onerror="this.onerror=null;this.dataset.logoLoadError='true';console.warn('밤 로고 파일을 확인해 주세요:',this.src);this.src='${DSW_BRAND_ASSETS.dayLogo}';"
+                >
+              </span>
               <span class="site-brand-text">
                 더수원
               </span>
