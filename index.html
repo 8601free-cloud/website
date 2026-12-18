@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://website-rouge-chi-18.vercel.app/" />
 
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/layout.css?v=20261218-2" />
+  <link rel="stylesheet" href="/layout.css?v=20261218-3" />
 
   <style>
     :root{
@@ -1275,26 +1275,17 @@
   }
   .dsw-care-values .dsw-value-face-back{transform:rotateY(180deg) translateZ(1px);}
   .dsw-care-values .dsw-value-face[aria-hidden="true"]{pointer-events:none;}
-  .dsw-care-values .dsw-value-controls{
-    display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:22px;
-  }
-  .dsw-care-values .dsw-value-position{color:var(--values-muted);font-size:13px;letter-spacing:.08em;}
-  .dsw-care-values .dsw-value-controls button{
-    min-height:44px;padding:10px 16px;border:1px solid var(--values-line);
-    border-radius:999px;background:var(--values-bg);color:var(--values-ink);
-    font:inherit;font-size:13px;font-weight:700;cursor:pointer;
-  }
-  .dsw-care-values .dsw-value-controls button:hover{border-color:var(--values-gold);}
-  .dsw-care-values .dsw-value-controls button:focus-visible{
-    outline:2px solid var(--values-gold);outline-offset:4px;
-  }
   @media(max-width:900px){
     .dsw-care-values .dsw-value-face{min-height:300px;}
-    .dsw-care-values .dsw-value-controls{justify-content:center;gap:10px;}
   }
   @media(prefers-reduced-motion:reduce){
     .dsw-care-values .dsw-value-inner,
     .dsw-care-values .dsw-value-tilt{transition:none !important;}
+    .dsw-care-values .dsw-value-inner{transform:none !important;gap:16px;}
+    .dsw-care-values .dsw-value-face{
+      grid-area:auto;transform:none;min-height:0;backface-visibility:visible;
+      -webkit-backface-visibility:visible;
+    }
   }
 </style>
 
@@ -1456,7 +1447,7 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
 <article class="dsw-value-flip" aria-label="돌봄 안내 2"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">02 · COGNITION</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div><h3>배우는 즐거움,<br>맞춤 인지 활동</h3><p>익숙한 기억을 나누고 새로운 것을 배우며.<br>어르신에게 맞는 활동으로 즐거운 자극을 더해요.</p><div class="dsw-value-detail">그림 그리기 · 회상 활동 · 인지 놀이</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">02 · DAILY LIFE</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div><h3>함께해서 더 즐거운<br>어르신의 하루</h3><p>노래하고, 가꾸고, 함께 축하하며.<br>다양한 프로그램과 만남으로 일상에 웃음을 더해요.</p><div class="dsw-value-detail">음악 활동 · 원예 활동 · 생신잔치</div></div></div></div></article>
 <article class="dsw-value-flip" aria-label="돌봄 안내 3"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">03 · MEDICAL SUPPORT</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7h26v19H19l-8 7v-7H7Z"/><path d="M20 22s-8-4-8-9a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 5-8 9-8 9Z"/></svg></div><h3>필요할 때 이어지는<br>병원 연계 지원</h3><p>진료가 필요한 순간에도 함께.<br>병원 이용과 건강 확인을 돕고 필요한 돌봄을 이어가요.</p><div class="dsw-value-detail">진료 동행 · 정기 검진 · 응급 상황 대응</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">03 · FAMILY</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7h26v19H19l-8 7v-7H7Z"/><path d="M20 22s-8-4-8-9a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 5-8 9-8 9Z"/></svg></div><h3>가족에게 전하는<br>안심과 소식</h3><p>떨어져 있어도 마음은 가까이.<br>어르신의 일상을 나누고 보호자의 이야기에 귀 기울여요.</p><div class="dsw-value-detail">보호자 상담 · 가정통신문 · 일상 사진 공유</div></div></div></div></article>
 </div>
-<div class="dsw-value-controls" aria-label="돌봄 카드 전환"><span class="dsw-value-position" aria-label="현재 카드 묶음">1 / 2</span><button type="button" class="dsw-value-next">다음 카드 <span aria-hidden="true">→</span></button><button type="button" class="dsw-value-pause" aria-pressed="false">자동 전환 멈춤</button></div>
+
 </section>
 
 
@@ -1776,13 +1767,9 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
   if (!section || section.dataset.flipReady) return;
   section.dataset.flipReady = 'true';
   const cards = Array.from(section.querySelectorAll('.dsw-value-flip'));
-  const next = section.querySelector('.dsw-value-next');
-  const pause = section.querySelector('.dsw-value-pause');
-  const position = section.querySelector('.dsw-value-position');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let flipped = false;
-  let paused = false;
   let hovered = false;
   let focused = false;
   let timer = null;
@@ -1796,22 +1783,21 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
         face.setAttribute('aria-hidden', String(i !== (flipped ? 1 : 0)));
       });
     });
-    position.textContent = flipped ? '2 / 2' : '1 / 2';
   }
 
   function sync() {
     if (timer !== null) window.clearInterval(timer);
     timer = null;
-    pause.hidden = reduced.matches;
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.textContent = paused ? '자동 전환 재생' : '자동 전환 멈춤';
-    if (!paused && !hovered && !focused && !document.hidden && !reduced.matches) {
+    cards.forEach(function (card) {
+      card.querySelectorAll('.dsw-value-face').forEach(function (face, i) {
+        face.setAttribute('aria-hidden', String(!reduced.matches && i !== (flipped ? 1 : 0)));
+      });
+    });
+    if (!hovered && !focused && !document.hidden && !reduced.matches) {
       timer = window.setInterval(advance, interval);
     }
   }
 
-  next.addEventListener('click', function () { advance(); sync(); });
-  pause.addEventListener('click', function () { paused = !paused; sync(); });
   section.addEventListener('mouseenter', function () {
     if (finePointer.matches) { hovered = true; sync(); }
   });
