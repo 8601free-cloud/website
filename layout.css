@@ -1337,3 +1337,99 @@ body.dsw-care-modal-open{
     padding:0 !important;
   }
 }
+
+/* THE SUWON — logo and homepage care cards
+   Append after the existing layout CSS. Header HTML must use the supplied pair.
+   Without a night image, keep the existing single logo markup. */
+.site-brand .dsw-logo-pair{
+  display:grid;
+  flex:0 0 auto;
+  width:72px;
+  height:72px;
+}
+.site-brand .dsw-logo-pair > .site-brand-logo{
+  grid-area:1 / 1;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  object-fit:contain !important;
+}
+.site-brand .dsw-logo-pair > .dsw-logo-night{display:none !important;}
+body.theme-night .site-brand .dsw-logo-pair > .dsw-logo-day{display:none !important;}
+body.theme-night .site-brand .dsw-logo-pair > .dsw-logo-night{display:block !important;}
+@media(max-width:900px){.site-brand .dsw-logo-pair{width:145px;height:145px;}}
+@media(max-width:520px){.site-brand .dsw-logo-pair{width:132px;height:132px;}}
+@media(max-width:380px){.site-brand .dsw-logo-pair{width:118px;height:118px;}}
+
+/* Scoped names prevent changes to other homepage cards. */
+.dsw-care-values{
+  --values-bg:rgba(255,250,242,.92);
+  --values-line:rgba(109,70,75,.18);
+  --values-ink:#3b2c32;
+  --values-muted:#785d65;
+  --values-gold:#9c632b;
+  --values-chip:rgba(156,99,43,.09);
+  max-width:1280px;
+  margin:0 auto;
+  padding:64px 20px;
+}
+body.theme-night .dsw-care-values{
+  --values-bg:rgba(30,26,52,.94);
+  --values-line:rgba(241,182,109,.22);
+  --values-ink:#fff3e6;
+  --values-muted:#d3c6d4;
+  --values-gold:#f1bc7c;
+  --values-chip:rgba(241,188,124,.1);
+}
+.dsw-care-values .dsw-values-kicker{
+  margin:0 0 12px;color:var(--values-gold);
+  font-size:12px !important;font-weight:800;letter-spacing:.16em;
+}
+.dsw-care-values .dsw-values-title{
+  margin:0;color:var(--values-ink);
+  font-size:clamp(28px,3vw,40px) !important;line-height:1.35 !important;letter-spacing:-.04em;
+}
+.dsw-care-values .dsw-values-intro{
+  margin:16px 0 30px;color:var(--values-muted);
+  font-size:16px !important;line-height:1.8 !important;
+}
+.dsw-care-values .dsw-values-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;
+}
+.dsw-care-values .dsw-value-item{
+  min-width:0;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;
+  padding:32px 28px;background:var(--values-bg);
+  border:1px solid var(--values-line);border-radius:22px;
+  box-shadow:0 14px 35px rgba(15,10,25,.08);
+}
+.dsw-care-values .dsw-value-item::before{
+  content:"";position:absolute;top:0;left:28px;right:28px;height:2px;
+  background:linear-gradient(90deg,var(--values-gold),transparent);
+}
+.dsw-care-values .dsw-value-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:36px;color:var(--values-gold);
+}
+.dsw-care-values .dsw-value-number{font-size:13px;letter-spacing:.12em;font-weight:700;}
+.dsw-care-values .dsw-value-icon{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.dsw-care-values .dsw-value-item h3{
+  margin:0 0 14px;color:var(--values-ink);
+  font-size:24px !important;line-height:1.4 !important;letter-spacing:-.04em;
+}
+.dsw-care-values .dsw-value-item p{
+  margin:0 0 26px;color:var(--values-muted);
+  font-size:16px !important;line-height:1.85 !important;
+}
+.dsw-care-values .dsw-value-detail{
+  margin-top:auto;padding:10px 0 0;border-top:1px solid var(--values-line);
+  width:100%;color:var(--values-gold);font-size:13px;line-height:1.8;
+}
+@media(max-width:900px){
+  .dsw-care-values{padding-top:40px;padding-bottom:40px;}
+  .dsw-care-values .dsw-values-grid{grid-template-columns:1fr !important;gap:16px !important;}
+  .dsw-care-values .dsw-value-item{padding:26px 24px;}
+  .dsw-care-values .dsw-value-top{margin-bottom:22px;}
+}
+

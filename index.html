@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://website-rouge-chi-18.vercel.app/" />
 
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/layout.css?v=20260503" />
+  <link rel="stylesheet" href="/layout.css?v=20261218-2" />
 
   <style>
     :root{
@@ -1260,6 +1260,9 @@
   </style>
 </head>
 <body>
+<script>
+try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursing" ? "theme-night" : "theme-day"); } catch(e) { document.body.classList.add("theme-day"); }
+</script>
 
 <h1 class="sr-only">수원 팔달구 더수원 어르신 주간보호 및 요양원 통합케어</h1>
 
@@ -1404,69 +1407,32 @@
   </div>
 </section>
 
-<div class="section-wrap">
-  <div class="card-row">
-    <div class="card-cell" id="wrap1">
-      <div class="card-inner">
-        <div class="card-face">
-          <div class="img-wrapper">
-            <div class="img-bg" id="front1"></div>
-            <div class="img-title-wrap"><div class="img-title" id="title1"></div></div>
-          </div>
-          <div class="sub-text" id="desc1"></div>
-        </div>
-
-        <div class="card-face card-back">
-          <div class="img-wrapper">
-            <div class="img-bg" id="back1"></div>
-            <div class="img-title-wrap"><div class="img-title" id="title1b"></div></div>
-          </div>
-          <div class="sub-text" id="desc1b"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card-cell" id="wrap2">
-      <div class="card-inner">
-        <div class="card-face">
-          <div class="img-wrapper">
-            <div class="img-bg" id="front2"></div>
-            <div class="img-title-wrap"><div class="img-title" id="title2"></div></div>
-          </div>
-          <div class="sub-text" id="desc2"></div>
-        </div>
-
-        <div class="card-face card-back">
-          <div class="img-wrapper">
-            <div class="img-bg" id="back2"></div>
-            <div class="img-title-wrap"><div class="img-title" id="title2b"></div></div>
-          </div>
-          <div class="sub-text" id="desc2b"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card-cell" id="wrap3">
-      <div class="card-inner">
-        <div class="card-face">
-          <div class="img-wrapper">
-            <div class="img-bg" id="front3"></div>
-            <div class="img-title-wrap"><div class="img-title" id="title3"></div></div>
-          </div>
-          <div class="sub-text" id="desc3"></div>
-        </div>
-
-        <div class="card-face card-back">
-          <div class="img-wrapper">
-            <div class="img-bg" id="back3"></div>
-            <div class="img-title-wrap"><div class="img-title" id="title3b"></div></div>
-          </div>
-          <div class="sub-text" id="desc3b"></div>
-        </div>
-      </div>
-    </div>
+<section class="dsw-care-values" aria-labelledby="dsw-values-heading">
+  <p class="dsw-values-kicker">THE SUWON · CARE</p>
+  <h2 class="dsw-values-title" id="dsw-values-heading">세심하게 살피고,<br>따뜻하게 함께합니다.</h2>
+  <p class="dsw-values-intro">어르신의 건강부터 즐거운 일상, 가족의 안심까지.<br>더수원이 소중히 지키는 돌봄의 약속입니다.</p>
+  <div class="dsw-values-grid">
+    <article class="dsw-value-item">
+      <div class="dsw-value-top"><span class="dsw-value-number">01 · HEALTH</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19Z"/><path d="M10 20h6l3-6 4 12 3-6h5"/></svg></div>
+      <h3>건강을 살피는<br>세심한 돌봄</h3>
+      <p>작은 변화도 놓치지 않도록.<br>어르신의 상태를 살피고 필요한 간호와 건강관리를 돕습니다.</p>
+      <div class="dsw-value-detail">건강 확인 · 영양 관리 · 투약 관리 · 병원 연계</div>
+    </article>
+    <article class="dsw-value-item">
+      <div class="dsw-value-top"><span class="dsw-value-number">02 · DAILY LIFE</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div>
+      <h3>함께해서 더 즐거운<br>어르신의 하루</h3>
+      <p>좋아하는 활동을 함께하며.<br>다양한 프로그램과 만남으로 일상에 웃음과 활력을 더합니다.</p>
+      <div class="dsw-value-detail">인지 활동 · 음악 활동 · 원예 활동 · 생신잔치</div>
+    </article>
+    <article class="dsw-value-item">
+      <div class="dsw-value-top"><span class="dsw-value-number">03 · FAMILY</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 7h26v19H19l-8 7v-7H7Z"/><path d="M20 22s-8-4-8-9a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 5-8 9-8 9Z"/></svg></div>
+      <h3>가족에게 전하는<br>안심과 소식</h3>
+      <p>떨어져 있어도 마음은 가까이.<br>어르신의 일상을 나누고 보호자의 이야기에 귀 기울입니다.</p>
+      <div class="dsw-value-detail">보호자 상담 · 가정통신문 · 일상 사진 공유</div>
+    </article>
   </div>
-</div>
+</section>
+
 
 <div id="site-footer"></div>
 
@@ -1531,120 +1497,6 @@
     }
   })();
 
-  const cardData = [
-    [
-      {
-        title: "체계적인 맞춤 건강관리",
-        desc: "정기 건강 체크, 식사·영양 관리, 만성질환 모니터링",
-        bg: "https://cdn.imweb.me/upload/S20250616705368ebc899d/0ee42b7ef8a6f.png"
-      },
-      {
-        title: "전문 간호 인력 상주",
-        desc: "응급 대응, 투약 관리, 상처 처치 등 전문 간호 서비스 제공",
-        bg: "https://cdn.imweb.me/upload/S20250616705368ebc899d/079cf5c21c067.png"
-      }
-    ],
-    [
-      {
-        title: "개별 맞춤 인지 자극 활동",
-        desc: "그림 그리기, 회상치료, 놀이 치료 등",
-        bg: "https://cdn.imweb.me/upload/S20250616705368ebc899d/37b58603932fd.png"
-      },
-      {
-        title: "정서 안정과 사회적 교류 프로그램",
-        desc: "생신잔치, 음악치료, 원예치료 등",
-        bg: "https://cdn.imweb.me/upload/S20250616705368ebc899d/da5ef3bd374d0.png"
-      }
-    ],
-    [
-      {
-        title: "병원 연계 진료 지원",
-        desc: "진료 동행, 정기 검진, 응급 상황 신속 대응",
-        bg: "https://cdn.imweb.me/upload/S20250616705368ebc899d/ac825af59c00b.png"
-      },
-      {
-        title: "가족과의 소통 강화",
-        desc: "보호자 간담회, 가정통신문, 실시간 사진 공유",
-        bg: "https://cdn.imweb.me/upload/S20250616705368ebc899d/148ab3b5e2d9d.png"
-      }
-    ]
-  ];
-
-  let index = 0;
-
-  function initCards() {
-    for (let i = 0; i < 3; i++) {
-      document.getElementById(`front${i + 1}`).style.backgroundImage = `url('${cardData[i][0].bg}')`;
-      document.getElementById(`title${i + 1}`).innerText = cardData[i][0].title;
-      document.getElementById(`desc${i + 1}`).innerText = cardData[i][0].desc;
-    }
-  }
-
-  function flipCards() {
-    index = (index + 1) % 2;
-
-    for (let i = 0; i < 3; i++) {
-      const wrap = document.getElementById(`wrap${i + 1}`);
-      const isFlipped = wrap.classList.contains("flip");
-
-      const target = isFlipped ? "front" : "back";
-      const title = isFlipped ? `title${i + 1}` : `title${i + 1}b`;
-      const desc = isFlipped ? `desc${i + 1}` : `desc${i + 1}b`;
-
-      document.getElementById(`${target}${i + 1}`).style.backgroundImage = `url('${cardData[i][index].bg}')`;
-      document.getElementById(title).innerText = cardData[i][index].title;
-      document.getElementById(desc).innerText = cardData[i][index].desc;
-
-      wrap.classList.toggle("flip");
-    }
-  }
-
-  initCards();
-  setInterval(flipCards, 4000);
-
-  (function () {
-    const cards = document.querySelectorAll('.card-cell');
-    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (isTouch || reduced) return;
-
-    cards.forEach((card) => {
-      const inner = card.querySelector('.card-inner');
-
-      card.addEventListener('mousemove', (e) => {
-        if (card.classList.contains('flip')) return;
-
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateY = ((x - centerX) / centerX) * 8;
-        const rotateX = ((centerY - y) / centerY) * 8;
-
-        inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        if (card.classList.contains('flip')) {
-          inner.style.transform = 'rotateY(180deg)';
-        } else {
-          inner.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        }
-      });
-    });
-
-    setInterval(() => {
-      cards.forEach((card) => {
-        const inner = card.querySelector('.card-inner');
-        if (card.matches(':hover')) return;
-        inner.style.transform = card.classList.contains('flip')
-          ? 'rotateY(180deg)'
-          : 'rotateX(0deg) rotateY(0deg)';
-      });
-    }, 4050);
-  })();
 </script>
 
 <style id="home-care-theme-polish">
