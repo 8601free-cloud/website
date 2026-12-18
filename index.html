@@ -1290,21 +1290,59 @@
 </style>
 
 <style id="dsw-values-day-contrast">
+  .dsw-care-values .dsw-values-heading-block{margin-bottom:28px;}
+  body.theme-day .dsw-care-values .dsw-values-heading-block{
+    position:relative;
+    padding:32px 38px;
+    background:linear-gradient(115deg,#fffaf2 0%,#fbefdf 100%);
+    border:1px solid rgba(166,113,66,.22);
+    border-radius:22px;
+    box-shadow:0 12px 32px rgba(105,62,51,.07),inset 0 1px 0 #fffdf9;
+  }
+  body.theme-day .dsw-care-values .dsw-values-heading-block::before{
+    content:"";position:absolute;left:0;top:32px;bottom:32px;
+    width:3px;border-radius:0 3px 3px 0;
+    background:linear-gradient(180deg,#c49b5c,#b66e54);
+  }
   body.theme-day .dsw-care-values .dsw-values-kicker{
-    color:#42291b !important;
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 18px;
+    color:#87603c !important;
+    font-size:11px !important;letter-spacing:.18em;font-weight:700;
+  }
+  body.theme-day .dsw-care-values .dsw-values-kicker::before{
+    content:"";width:24px;height:1px;background:#ba8e52;
   }
   body.theme-day .dsw-care-values .dsw-values-title{
-    color:#302028 !important;
+    color:#503b42 !important;
+    font-weight:800;line-height:1.4 !important;letter-spacing:-.045em;
+  }
+  body.theme-day .dsw-care-values .dsw-values-warm-line{
+    color:#a4523b;
   }
   body.theme-day .dsw-care-values .dsw-values-intro{
-    color:#3f2730 !important;
-    font-weight:600;
+    margin:17px 0 0;
+    color:#76615c !important;
+    font-size:16px !important;line-height:1.9 !important;
+    font-weight:400;letter-spacing:-.015em;
   }
   body.theme-day .dsw-care-values .dsw-values-intro .dsw-theme-brand{
     background:none !important;
-    color:#482326 !important;
+    color:#a4523b !important;
     -webkit-text-fill-color:currentColor !important;
-    text-shadow:none !important;
+    font-weight:700 !important;text-shadow:none !important;
+  }
+  @media(max-width:900px){
+    body.theme-day .dsw-care-values .dsw-values-heading-block{
+      padding:26px 23px;border-radius:20px;margin-bottom:22px;
+    }
+    body.theme-day .dsw-care-values .dsw-values-title{
+      font-size:clamp(27px,6.8vw,36px) !important;
+    }
+    body.theme-day .dsw-care-values .dsw-values-intro{
+      font-size:15px !important;line-height:1.85 !important;
+    }
+    body.theme-day .dsw-care-values .dsw-values-kicker{margin-bottom:14px;}
   }
 </style>
 </head>
@@ -1457,9 +1495,11 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
 </section>
 
 <section class="dsw-care-values" id="dsw-care-values" aria-labelledby="dsw-values-heading">
+<div class="dsw-values-heading-block">
 <p class="dsw-values-kicker">THE SUWON · CARE</p>
-<h2 class="dsw-values-title" id="dsw-values-heading">세심하게 살피고,<br>따뜻하게 함께해요.</h2>
+<h2 class="dsw-values-title" id="dsw-values-heading">세심하게 살피고,<br><span class="dsw-values-warm-line">따뜻하게 함께해요.</span></h2>
 <p class="dsw-values-intro">어르신의 건강부터 즐거운 일상, 가족의 안심까지.<br>더수원이 소중히 지키는 돌봄의 약속이에요.</p>
+</div>
 <div class="dsw-values-grid">
 <article class="dsw-value-flip" aria-label="돌봄 안내 1"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">01 · HEALTH</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19Z"/><path d="M10 20h6l3-6 4 12 3-6h5"/></svg></div><h3>체계적인<br>맞춤 건강관리</h3><p>작은 변화도 놓치지 않도록.<br>어르신의 건강과 식사, 일상의 변화를 세심하게 살펴요.</p><div class="dsw-value-detail">정기 건강 확인 · 식사·영양 관리 · 건강 상태 관찰</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">01 · NURSING</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19Z"/><path d="M10 20h6l3-6 4 12 3-6h5"/></svg></div><h3>곁에서 살피는<br>전문 간호 서비스</h3><p>매일의 건강을 더 세심하게.<br>투약 관리와 필요한 간호로 어르신의 편안한 생활을 도와요.</p><div class="dsw-value-detail">투약 관리 · 상처 처치 · 응급 상황 대응</div></div></div></div></article>
 <article class="dsw-value-flip" aria-label="돌봄 안내 2"><div class="dsw-value-tilt"><div class="dsw-value-inner"><div class="dsw-value-item dsw-value-face" aria-hidden="false"><div class="dsw-value-top"><span class="dsw-value-number">02 · COGNITION</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div><h3>배우는 즐거움,<br>맞춤 인지 활동</h3><p>익숙한 기억을 나누고 새로운 것을 배우며.<br>어르신에게 맞는 활동으로 즐거운 자극을 더해요.</p><div class="dsw-value-detail">그림 그리기 · 회상 활동 · 인지 놀이</div></div><div class="dsw-value-item dsw-value-face dsw-value-face-back" aria-hidden="true"><div class="dsw-value-top"><span class="dsw-value-number">02 · DAILY LIFE</span><svg class="dsw-value-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19M20 26C8 26 6 18 7 11c8 0 13 5 13 15ZM20 22C20 12 26 6 34 7c0 9-5 15-14 15ZM12 35h16"/></svg></div><h3>함께해서 더 즐거운<br>어르신의 하루</h3><p>노래하고, 가꾸고, 함께 축하하며.<br>다양한 프로그램과 만남으로 일상에 웃음을 더해요.</p><div class="dsw-value-detail">음악 활동 · 원예 활동 · 생신잔치</div></div></div></div></article>
