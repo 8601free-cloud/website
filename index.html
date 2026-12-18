@@ -1289,6 +1289,24 @@
   }
 </style>
 
+<style id="dsw-values-day-contrast">
+  body.theme-day .dsw-care-values .dsw-values-kicker{
+    color:#42291b !important;
+  }
+  body.theme-day .dsw-care-values .dsw-values-title{
+    color:#302028 !important;
+  }
+  body.theme-day .dsw-care-values .dsw-values-intro{
+    color:#3f2730 !important;
+    font-weight:600;
+  }
+  body.theme-day .dsw-care-values .dsw-values-intro .dsw-theme-brand{
+    background:none !important;
+    color:#482326 !important;
+    -webkit-text-fill-color:currentColor !important;
+    text-shadow:none !important;
+  }
+</style>
 </head>
 <body>
 <script>
@@ -1773,7 +1791,7 @@ try { document.body.classList.add(localStorage.getItem("dswCareType") === "nursi
   let hovered = false;
   let focused = false;
   let timer = null;
-  const interval = 4000;
+  const interval = 5000;
 
   function advance() {
     flipped = !flipped;
