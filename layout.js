@@ -915,6 +915,8 @@ function injectCareAssessmentMarkup() {
 }
 
 function initCareAssessment() {
+  if (!document.body) return;
+
   if (
     /\/admin(?:-|\/|$)/i.test(window.location.pathname) ||
     /\/관리자로그인\.html$/i.test(decodeURIComponent(window.location.pathname))
@@ -974,6 +976,10 @@ function initCareAssessment() {
   ) {
     return;
   }
+
+  // Early startup and DOM-ready startup may both run; bind this dialog once.
+  if (modal.dataset.careAssessmentReady === 'true') return;
+  modal.dataset.careAssessmentReady = 'true';
 
   let questions =
     DSW_CARE_BASE_QUESTIONS.slice();
@@ -1289,10 +1295,12 @@ function initCareAssessment() {
     dismissedThisSession = false;
   }
 
-  if (
-    !storedCareType &&
-    !dismissedThisSession
-  ) {
+  const isHomePage = /^\/(?:index\.html)?$/i.test(
+    window.location.pathname
+  );
+
+  // Homepage entry always shows the survey, including returning visitors.
+  if (isHomePage || (!storedCareType && !dismissedThisSession)) {
     openModal('intro');
   }
 }
@@ -1301,9 +1309,25 @@ function initCareAssessment() {
    공통 헤더·푸터 실행
    ========================================= */
 
-document.addEventListener(
-  'DOMContentLoaded',
-  function () {
+// Start the survey as soon as body exists, without waiting for later scripts.
+(function startCareAssessmentEarly() {
+  if (document.body) {
+    initCareAssessment();
+    return;
+  }
+
+  const bodyObserver = new MutationObserver(function () {
+    if (!document.body) return;
+    bodyObserver.disconnect();
+    initCareAssessment();
+  });
+  bodyObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+
+function initCommonLayout() {
     injectFavicon();
     injectAdminNavStyle();
 
@@ -1647,8 +1671,13 @@ document.addEventListener(
     initAdminNavAuth();
     openAdmissionTabFromUrl();
     injectTrackingScript();
-  }
-);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCommonLayout, { once: true });
+} else {
+  initCommonLayout();
+}
 
 /* =========================================
    SEO 자동 설정
