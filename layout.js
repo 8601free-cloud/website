@@ -1,11 +1,11 @@
-/* THE SUWON shared layout · 20261228-v2 */
+/* THE SUWON shared layout · 20261228-v3 */
 (function () {
-  if (window.__dswSharedLayoutVersion === '20261228-v2') return;
-  window.__dswSharedLayoutVersion = '20261228-v2';
+  if (window.__dswSharedLayoutVersion === '20261228-v3') return;
+  window.__dswSharedLayoutVersion = '20261228-v3';
 /* 로고 주소 설정: 실제 헤더는 이 layout.js에서 생성됩니다. */
 const DSW_BRAND_ASSETS = Object.freeze({
-  dayLogo: window.THE_SUWON_BRAND_ASSETS?.dayLogo || 'logo2.png',
-  nightLogo: window.THE_SUWON_BRAND_ASSETS?.nightLogo || '샴페인 골드 더수원 로고.png'
+  dayLogo: 'logo2.png',
+  nightLogo: '샴페인 골드 더수원 로고.png'
 });
 
 function initLayout() {
@@ -548,7 +548,8 @@ function injectTrackingScript() {
 const DSW_CARE_TYPE_KEY = 'dswCareType';
 const DSW_CARE_RESULT_KEY = 'dswCareAssessmentResult';
 const DSW_CARE_DISMISSED_KEY = 'dswCareDismissedThisSession';
-const DSW_CARE_VERSION = '20261228-v2';
+const DSW_CARE_COMPLETED_KEY = 'dswCareAssessmentCompleted';
+const DSW_CARE_VERSION = '20261228-v3';
 
 const DSW_CARE_BASE_QUESTIONS = [
   {
@@ -682,6 +683,17 @@ function getStoredCareType() {
   try { return localStorage.getItem(DSW_CARE_TYPE_KEY); } catch (_) { return null; }
 }
 
+function hasCompletedCareAssessment() {
+  if (window.__dswCareCompleted === true) return true;
+  try {
+    if (localStorage.getItem(DSW_CARE_COMPLETED_KEY) === 'true') return true;
+    const saved = JSON.parse(localStorage.getItem(DSW_CARE_RESULT_KEY) || 'null');
+    // Honor results produced by earlier questionnaire versions, including consult results.
+    if (saved && typeof saved.completedAt === 'string' && Number.isFinite(Date.parse(saved.completedAt))) return true;
+  } catch (_) {}
+  try { return sessionStorage.getItem(DSW_CARE_COMPLETED_KEY) === 'true'; } catch (_) { return false; }
+}
+
 function updateThemeColor(careType) {
   if (!document.head) return;
   let tag = document.querySelector('meta[name="theme-color"]');
@@ -730,30 +742,26 @@ function getCareRecommendation(answers) {
   if (answers.familySupport >= 2) add('가족이 돌봄을 지속하는 데 어려움이 있다고 답하셨어요.');
 
   // No numeric total, risk percentage, or statutory grade is calculated.
-  // Unknown or medically complex situations are routed to a person.
+  // The result is a starting point for consultation, never an admission decision.
   const needsClarification = unknowns.length >= 2 ||
     answers.nightCare === 'unknown' ||
     nightNeed && (answers.nightSupport === 'unknown' || answers.nightTask === 'unknown') ||
     answers.nightTask === 3 || answers.homePlan === 3;
-  let type = 'daycare';
-  if (needsClarification) type = 'consult';
-  else if (nightGap && (frequentNight || answers.nightTask === 2) || extensive && homeGap) type = 'nursing';
-  else if (extensive || nightGap || handsOn && answers.familySupport >= 2 || answers.cognition === 3 && answers.familySupport >= 2) type = 'consult';
-
-  if (type === 'consult') {
-    if (answers.nightTask === 3) reasons.unshift('건강 관찰이나 간호 지원의 범위를 개별적으로 확인해야 해요.');
-    if (unknowns.length) reasons.unshift('확인이 필요한 답변이 있어 상담으로 상황을 더 살펴보면 좋아요.');
-    if (!reasons.length) add('필요한 도움과 실제 지원 가능 시간을 함께 살펴볼 필요가 있어요.');
-    return { type, badge: '상황을 함께 확인해요', title: '돌봄 방법을 함께\n상담해보세요', copy: '현재 답변만으로 한 가지 유형을 권하기에는 확인할 내용이 있어요. 일상에서 필요한 도움과 가족의 여건을 함께 살펴드릴게요.', reasons: reasons.slice(0, 3), next: '상담 시 평소 이동 모습, 야간 도움 내용, 함께 돌보는 분의 상황을 알려주세요.', link: '상담안내.html', linkText: '맞춤 돌봄 상담하기' };
-  }
+  const type = nightGap || handsOn && homeGap || answers.cognition === 3 && answers.familySupport >= 2 ? 'nursing' : 'daycare';
+  const confirmation = needsClarification || extensive || unknowns.length > 0;
+  const clarificationText = needsClarification
+    ? '확인이 필요한 답변이 있어요. 상담에서 주간보호와 요양원 중 실제로 맞는 지원을 다시 확인해주세요.'
+    : extensive ? '직접적인 도움이 많이 필요한 항목이 있어, 제공 가능한 지원 범위를 먼저 확인해주세요.' : '';
+  if (unknowns.length) reasons.unshift('일부 항목은 잘 모르겠다고 답하셔서 상담 중 확인이 필요해요.');
+  if (answers.nightTask === 3) reasons.unshift('건강 관찰이나 간호 지원의 범위를 개별적으로 확인해야 해요.');
   if (type === 'nursing') {
     const priority = [nightGap ? '야간에 필요한 도움과 실제 지원 가능 시간 사이에 공백이 있어요.' : null, frequentNight ? '밤중 도움이 필요한 날이 반복되고 있어요.' : null, extensive ? '일상생활의 여러 과정에서 많은 도움이 필요해요.' : null, homeGap ? '집에서 지속적인 지원을 마련하기 어려운 상황이에요.' : null].filter(Boolean);
-    return { type, badge: '24시간 돌봄 상담', title: '하루 전체의 돌봄을\n함께 살펴보세요', copy: '필요한 도움과 돌봄 공백을 함께 고려하면 24시간 지원을 포함한 상담이 도움이 될 수 있어요. 요양원 이용 가능 여부와 집에서의 지원 방법을 함께 확인해보세요.', reasons: [...new Set(priority.concat(reasons))].slice(0, 3), next: '실제 이용 방향은 어르신의 건강 상태, 장기요양 인정 내용과 가족의 희망을 함께 확인해 결정해요.', link: '상담안내.html', linkText: '24시간 돌봄 상담하기' };
+    return { type, needsConfirmation: confirmation, badge: '먼저 살펴볼 돌봄 · 요양원', title: '요양원을 중심으로\n상담을 시작해보세요', copy: '야간이나 집에서의 돌봄 공백을 함께 고려해, 24시간 생활 지원이 가능한 요양원부터 살펴보세요. 실제 이용 방향은 어르신의 상태와 가족의 희망을 확인해 함께 결정해요.', reasons: [...new Set(priority.concat(reasons))].slice(0, 3), next: clarificationText || '입소 안내에서 생활 지원과 이용 조건을 확인하고, 필요한 도움을 상담으로 구체화해보세요.', link: '입소안내.html', linkText: '요양원 선택하기', alternativeType: 'daycare', alternativeLink: '입소안내.html#daycare', alternativeText: '주간보호도 비교하기' };
   }
   if (answers.nightCare === 0) add('야간에는 대체로 별도의 도움 없이 지내신다고 답하셨어요.');
   if (answers.familySupport <= 1) add('아침·저녁과 주말에는 가족 등의 도움이 가능한 편이에요.');
   if (!reasons.length) add('현재 생활을 유지하면서 필요한 지원부터 살펴볼 수 있어요.');
-  return { type, badge: '낮 시간 돌봄 상담', title: '집에서의 일상에\n낮 시간 돌봄을 더해요', copy: '집에서의 생활을 이어가면서 낮 동안 식사·활동·안전 확인을 보완하는 방향을 상담해보세요. 현재 필요한 지원이 적다면 활동 프로그램부터 알아보셔도 좋아요.', reasons: reasons.slice(0, 3), next: '이용 시간과 필요한 도움, 송영 가능 여부를 상담으로 확인해보세요.', link: '상담안내.html', linkText: '주간보호 상담하기' };
+  return { type, needsConfirmation: confirmation, badge: '먼저 살펴볼 돌봄 · 주간보호', title: '주간보호를 중심으로\n상담을 시작해보세요', copy: needsClarification ? '주간보호 상담을 시작점으로, 낮 동안 필요한 도움과 집에서의 돌봄 여건을 함께 확인해보세요. 확인이 필요한 답변에 따라 요양원을 포함한 다른 방향도 함께 살펴볼 수 있어요.' : '집에서의 생활을 이어가면서 낮 동안 식사·활동·안전 확인을 보완하는 주간보호부터 살펴보세요. 이용할 시간과 필요한 도움을 가족의 생활에 맞게 상담해드려요.', reasons: reasons.slice(0, 3), next: clarificationText || '이용 시간과 필요한 도움, 송영 가능 여부를 상담으로 확인해보세요.', link: '입소안내.html#daycare', linkText: '주간보호 선택하기', alternativeType: 'nursing', alternativeLink: '입소안내.html', alternativeText: '요양원도 비교하기' };
 }
 
 function saveCareResult(recommendation, answers) {
@@ -762,14 +770,17 @@ function saveCareResult(recommendation, answers) {
     const answer = answers[q.id];
     answerLabels[q.id] = answer === 'unknown' ? '잘 모르겠어요' : q.options[answer]?.[0] || '';
   });
-  try {
-    if (recommendation.type !== 'consult') localStorage.setItem(DSW_CARE_TYPE_KEY, recommendation.type);
-    localStorage.setItem(DSW_CARE_RESULT_KEY, JSON.stringify({
-      schemaVersion: 2, questionnaireVersion: DSW_CARE_VERSION,
-      careType: recommendation.type, completedAt: new Date().toISOString(),
-      answers: answerLabels, reasons: recommendation.reasons
-    }));
-  } catch (_) { /* The guide remains usable when storage is blocked. */ }
+  window.__dswCareCompleted = true;
+  const result = {
+    schemaVersion: 3, questionnaireVersion: DSW_CARE_VERSION,
+    careType: recommendation.type, completedAt: new Date().toISOString(),
+    needsConfirmation: recommendation.needsConfirmation,
+    answers: answerLabels, reasons: recommendation.reasons
+  };
+  try { localStorage.setItem(DSW_CARE_RESULT_KEY, JSON.stringify(result)); } catch (_) {}
+  try { localStorage.setItem(DSW_CARE_COMPLETED_KEY, 'true'); } catch (_) {}
+  try { localStorage.setItem(DSW_CARE_TYPE_KEY, recommendation.type); } catch (_) {}
+  try { sessionStorage.setItem(DSW_CARE_COMPLETED_KEY, 'true'); } catch (_) {}
 }
 
 function getCareResetMarkup() {
@@ -808,7 +819,7 @@ function getCareModalMarkup() {
           <h2 id="dswCareQuestion" class="dsw-care-question" tabindex="-1"></h2>
           <p id="dswCareHint" class="dsw-care-hint"></p>
           <div id="dswCareOptions" class="dsw-care-options" role="radiogroup" aria-labelledby="dswCareQuestion" aria-describedby="dswCareHint"></div>
-          <div class="dsw-care-quiz-actions"><button id="dswCareBack" class="dsw-care-back" type="button">← 이전</button><p>가장 가까운 답변을 골라주세요.</p><button id="dswCareNext" class="dsw-care-button dsw-care-button--primary" type="button" disabled>다음 <span aria-hidden="true">→</span></button></div>
+          <div class="dsw-care-quiz-actions"><button id="dswCareBack" class="dsw-care-back" type="button">← 이전</button><p>답변을 선택하면 바로 다음으로 넘어가요.</p><button id="dswCareNext" class="dsw-care-button dsw-care-button--primary" type="button" hidden disabled>다음 <span aria-hidden="true">→</span></button></div>
         </section>
         <section id="dswCareResult" hidden>
           <p class="dsw-care-eyebrow">YOUR CARE GUIDE</p>
@@ -817,7 +828,7 @@ function getCareModalMarkup() {
           <p id="dswCareResultCopy" class="dsw-care-result-copy"></p>
           <div class="dsw-care-reasons"><p class="dsw-care-reasons-label">이렇게 답해주셨어요</p><ul id="dswCareResultReasons"></ul></div>
           <p id="dswCareResultNext" class="dsw-care-result-next"></p>
-          <div class="dsw-care-actions"><a id="dswCareResultLink" class="dsw-care-button dsw-care-button--primary" href="상담안내.html">맞춤 돌봄 상담하기 <span aria-hidden="true">↗</span></a></div>
+          <div class="dsw-care-actions"><a id="dswCareResultLink" class="dsw-care-button dsw-care-button--primary" href="입소안내.html">돌봄 유형 선택하기 <span aria-hidden="true">↗</span></a><a id="dswCareAlternativeLink" class="dsw-care-button" href="입소안내.html#daycare">다른 돌봄도 비교하기</a></div>
           <div class="dsw-care-result-links"><button id="dswCareRestart" class="dsw-care-skip" type="button">다시 체크하기</button><a href="tel:16668853">전화 상담 1666-8853</a></div>
           <p class="dsw-care-disclaimer">상담을 위한 참고 안내이며, 의료적 진단이나 장기요양등급 판정은 아닙니다.</p>
         </section>
@@ -861,6 +872,8 @@ function initCareAssessment() {
   let lastFocusedElement = null;
   let inertStates = new Map();
   let inertObserver = null;
+  let renderRevision = 0;
+  let advancing = false;
 
   function setScreen(screen) {
     ['Intro', 'Quiz', 'Result'].forEach(name => { byId('dswCare' + name).hidden = name.toLowerCase() !== screen; });
@@ -895,6 +908,7 @@ function initCareAssessment() {
   }
   function closeModal() {
     if (modal.hidden) return;
+    renderRevision++; advancing = false;
     modal.hidden = true;
     document.body.classList.remove('dsw-care-modal-open');
     inertObserver?.disconnect(); inertObserver = null;
@@ -905,6 +919,8 @@ function initCareAssessment() {
     focusTarget?.focus({ preventScroll: true });
   }
   function renderQuestion() {
+    renderRevision++; advancing = false;
+    const revision = renderRevision;
     questions = getCareQuestions(answers);
     index = Math.max(0, Math.min(index, questions.length - 1));
     const q = questions[index];
@@ -933,7 +949,8 @@ function initCareAssessment() {
       const description = document.createElement('small'); description.textContent = choice.description;
       const marker = document.createElement('span'); marker.className = 'dsw-care-choice-marker'; marker.setAttribute('aria-hidden', 'true');
       text.append(title, description); label.append(radio, number, text, marker); optionsRoot.append(label);
-      radio.addEventListener('change', () => {
+      const recordAnswer = () => {
+        if (revision !== renderRevision || modal.hidden || modal.dataset.screen !== 'quiz') return;
         const changed = answers[q.id] !== choice.value;
         answers[q.id] = choice.value;
         // Changing an earlier answer invalidates dependent follow-up answers.
@@ -942,6 +959,19 @@ function initCareAssessment() {
         Object.keys(answers).forEach(id => { if (!activeIds.has(id)) delete answers[id]; });
         next.disabled = false;
         next.innerHTML = index === getCareQuestions(answers).length - 1 ? '결과 보기 <span aria-hidden="true">↗</span>' : '다음 <span aria-hidden="true">→</span>';
+      };
+      radio.addEventListener('change', recordAnswer);
+      radio.addEventListener('click', () => {
+        if (advancing || revision !== renderRevision || modal.hidden || modal.dataset.screen !== 'quiz') return;
+        recordAnswer(); advancing = true;
+        optionsRoot.querySelectorAll('input').forEach(input => { input.disabled = true; });
+        requestAnimationFrame(() => {
+          if (revision !== renderRevision || modal.hidden || modal.dataset.screen !== 'quiz') return;
+          advanceQuestion();
+        });
+      });
+      radio.addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); radio.click(); }
       });
     });
     next.disabled = !Object.prototype.hasOwnProperty.call(answers, q.id);
@@ -952,7 +982,7 @@ function initCareAssessment() {
   function showResult() {
     const recommendation = getCareRecommendation(answers);
     saveCareResult(recommendation, answers);
-    if (recommendation.type !== 'consult') applyCareTheme(recommendation.type);
+    applyCareTheme(recommendation.type);
     byId('dswCareResultBadge').textContent = recommendation.badge;
     byId('dswCareResultTitle').textContent = recommendation.title;
     byId('dswCareResultCopy').textContent = recommendation.copy;
@@ -962,6 +992,10 @@ function initCareAssessment() {
     const link = byId('dswCareResultLink'); link.href = recommendation.link;
     link.replaceChildren(document.createTextNode(recommendation.linkText + ' '));
     const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true'); link.append(arrow);
+    const alternative = byId('dswCareAlternativeLink');
+    alternative.href = recommendation.alternativeLink;
+    alternative.textContent = recommendation.alternativeText;
+    alternative.dataset.careType = recommendation.alternativeType;
     modal.dataset.resultType = recommendation.type;
     setScreen('result'); focusHeading('dswCareResultTitle');
   }
@@ -969,12 +1003,19 @@ function initCareAssessment() {
   byId('dswCareRestart').addEventListener('click', () => { answers = {}; index = 0; renderQuestion(); });
   byId('dswCareReset').addEventListener('click', openModal);
   byId('dswCareBack').addEventListener('click', () => { if (!index) { setScreen('intro'); focusHeading('dswCareTitle'); } else { index--; renderQuestion(); } });
-  next.addEventListener('click', () => {
+  function advanceQuestion() {
     const q = questions[index];
     if (!Object.prototype.hasOwnProperty.call(answers, q.id)) return;
     questions = getCareQuestions(answers);
     if (index === questions.length - 1) showResult();
     else { index++; renderQuestion(); }
+  }
+  next.addEventListener('click', advanceQuestion);
+  byId('dswCareAlternativeLink').addEventListener('click', event => {
+    const type = event.currentTarget.dataset.careType;
+    if (type !== 'daycare' && type !== 'nursing') return;
+    try { localStorage.setItem(DSW_CARE_TYPE_KEY, type); } catch (_) {}
+    applyCareTheme(type);
   });
   modal.querySelectorAll('[data-care-close]').forEach(button => button.addEventListener('click', closeModal));
   modal.addEventListener('keydown', event => {
@@ -989,9 +1030,9 @@ function initCareAssessment() {
   const storedType = getStoredCareType(); applyCareTheme(storedType);
   let dismissed = false;
   try { dismissed = sessionStorage.getItem(DSW_CARE_DISMISSED_KEY) === 'true'; } catch (_) {}
-  // Entry on either homepage URL always opens immediately, even for returning visitors.
+  // Completed visitors are never auto-prompted; the manual reopen button remains available.
   const isHome = /\/(?:index\.html)?$/i.test(path);
-  if (isHome || !storedType && !dismissed) openModal();
+  if (!hasCompletedCareAssessment() && !dismissed && (isHome || !storedType)) openModal();
 }
 
 function startCareAssessmentEarly() {
@@ -1284,6 +1325,6 @@ window.DSWCare = Object.freeze({
   setTheme: applyCareTheme,
   open: function () { document.getElementById('dswCareReset')?.click(); }
 });
-Object.assign(window, { initLayout, openAdmissionTabFromUrl, injectFavicon, injectAdminNavStyle, initAdminNavAuth, injectTrackingScript, getStoredCareType, updateThemeColor, applyCareTheme, getCareQuestions, getCareRecommendation, saveCareResult, getCareResetMarkup, getCareModalMarkup, injectCareAssessmentMarkup, initCareAssessment, startCareAssessmentEarly, getCommonHeaderMarkup, getCommonFooterMarkup, initCommonDesign, initCommonLayout });
+Object.assign(window, { initLayout, openAdmissionTabFromUrl, injectFavicon, injectAdminNavStyle, initAdminNavAuth, injectTrackingScript, getStoredCareType, hasCompletedCareAssessment, updateThemeColor, applyCareTheme, getCareQuestions, getCareRecommendation, saveCareResult, getCareResetMarkup, getCareModalMarkup, injectCareAssessmentMarkup, initCareAssessment, startCareAssessmentEarly, getCommonHeaderMarkup, getCommonFooterMarkup, initCommonDesign, initCommonLayout });
 
 })();
