@@ -4,7 +4,7 @@
   window.__dswSharedLayoutVersion = '20261228-v3';
 /* 로고 주소 설정: 실제 헤더는 이 layout.js에서 생성됩니다. */
 const DSW_BRAND_ASSETS = Object.freeze({
-  dayLogo: 'logo2.png',
+  dayLogo: 'logo.png',
   nightLogo: '샴페인 골드 더수원 로고.png'
 });
 
