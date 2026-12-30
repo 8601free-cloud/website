@@ -41,12 +41,6 @@
               어르신의 하루가 편안하고, 보호자의 마음이 놓일 수 있도록<br>
               더수원은 돌봄의 기준을 정성껏 세우고 꾸준히 지켜갑니다.
             </p>
-
-            <div class="ops-hero-tags">
-              <span class="ops-hero-tag">존엄을 지키는 돌봄</span>
-              <span class="ops-hero-tag">안전 중심 운영</span>
-              <span class="ops-hero-tag">보호자와의 투명한 소통</span>
-            </div>
           </div>
           <div class="ops-hero-mobile-visual" aria-hidden="true"></div>
         </div>
@@ -1327,21 +1321,27 @@
   .ops-page .ops-hero-mobile-visual { display: none !important; }
 
   @media (max-width: 768px) {
-    /* 텍스트와 사진을 한 카드 안의 독립 영역으로 분리: 글과 태그가 얼굴을 가리지 않음 */
+    /* 키워드 없는 히어로: 텍스트 배경과 사진 상단 색상을 동일하게 연결 */
     .ops-page .ops-hero-media {
       display: flex !important;
       flex-direction: column;
       align-items: stretch;
       min-height: 0 !important;
       height: auto !important;
-      background: #faf2e8 !important;
+      --ops-hero-top-rgb: 255,248,237;
+      --ops-hero-seam-rgb: 248,238,225;
+      background: rgb(var(--ops-hero-seam-rgb)) !important;
       overflow: hidden;
     }
     body.theme-day .ops-page .ops-hero-media {
-      background: linear-gradient(155deg,#fff8ec,#f1e1d3) !important;
+      --ops-hero-top-rgb: 255,248,236;
+      --ops-hero-seam-rgb: 248,238,224;
+      background: rgb(var(--ops-hero-seam-rgb)) !important;
     }
     body.theme-night .ops-page .ops-hero-media {
-      background: linear-gradient(155deg,#17142b,#282037) !important;
+      --ops-hero-top-rgb: 23,20,43;
+      --ops-hero-seam-rgb: 30,25,47;
+      background: rgb(var(--ops-hero-seam-rgb)) !important;
     }
     .ops-page .ops-hero-media .ops-hero-dim,
     .ops-page .ops-hero-media .ops-hero-shine {
@@ -1351,8 +1351,9 @@
       flex: 0 0 auto;
       width: 100% !important;
       margin: 0 !important;
-      padding: 22px clamp(16px,4.8vw,28px) 18px !important;
+      padding: 24px clamp(16px,4.8vw,28px) 16px !important;
       min-width: 0;
+      background: linear-gradient(180deg,rgb(var(--ops-hero-top-rgb)) 0%,rgb(var(--ops-hero-seam-rgb)) 100%) !important;
     }
     .ops-page .ops-hero-title {
       font-size: clamp(28px,7.6vw,42px) !important;
@@ -1364,29 +1365,28 @@
       margin-top: 14px;
       max-width: 100%;
     }
-    .ops-page .ops-hero-tags { margin-top: 16px; gap: 6px; }
-    .ops-page .ops-hero-tag { font-size: 11px !important; min-height: 28px; padding: 5px 9px; }
     .ops-page .ops-hero-media > .ops-hero-mobile-visual {
       display: block !important;
       position: relative;
       width: 100%;
-      height: clamp(190px,61vw,290px);
+      height: clamp(220px,70vw,310px);
       flex: 0 0 auto;
       margin: 0 !important;
       padding: 0 !important;
       border: 0 !important;
-      background-image: linear-gradient(180deg,rgba(250,242,232,.25),rgba(250,242,232,0) 28%),var(--hero-img-mobile,var(--hero-img)) !important;
+      /* 상단 첫 픽셀부터 텍스트 끝 배경과 동일한 색을 사용해 경계선을 없앰 */
+      background-image: linear-gradient(180deg,
+        rgb(var(--ops-hero-seam-rgb)) 0%,
+        rgba(var(--ops-hero-seam-rgb),.94) 7%,
+        rgba(var(--ops-hero-seam-rgb),.64) 17%,
+        rgba(var(--ops-hero-seam-rgb),.22) 29%,
+        rgba(var(--ops-hero-seam-rgb),0) 42%
+      ),var(--hero-img-mobile,var(--hero-img)) !important;
       background-size: 100% 100%,cover !important;
-      background-position: center,center 88% !important;
+      background-position: center,center 76% !important;
       background-repeat: no-repeat !important;
       opacity: 1 !important;
       pointer-events: none;
-    }
-    body.theme-night .ops-page .ops-hero-media > .ops-hero-mobile-visual {
-      background-image: linear-gradient(180deg,rgba(40,32,55,.48),rgba(23,20,43,0) 30%),var(--hero-img-mobile,var(--hero-img)) !important;
-    }
-    body.theme-day .ops-page .ops-hero-media > .ops-hero-mobile-visual {
-      background-image: linear-gradient(180deg,rgba(241,225,211,.45),rgba(241,225,211,0) 30%),var(--hero-img-mobile,var(--hero-img)) !important;
     }
   }
 
