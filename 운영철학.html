@@ -48,6 +48,7 @@
               <span class="ops-hero-tag">보호자와의 투명한 소통</span>
             </div>
           </div>
+          <div class="ops-hero-mobile-visual" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -66,7 +67,7 @@
 
       <div class="ops-grid">
         <article class="ops-card">
-          <div class="ops-card-topline"></div>
+
           <div class="ops-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" role="img" focusable="false">
               <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -82,7 +83,7 @@
         </article>
 
         <article class="ops-card">
-          <div class="ops-card-topline"></div>
+
           <div class="ops-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" role="img" focusable="false">
               <path d="M12 2.6l7.2 3.5v6.1c0 4.8-3.1 8.3-7.2 9.8-4.1-1.5-7.2-5-7.2-9.8V6.1L12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -97,7 +98,7 @@
         </article>
 
         <article class="ops-card">
-          <div class="ops-card-topline"></div>
+
           <div class="ops-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" role="img" focusable="false">
               <rect x="5" y="3.5" width="14" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -113,7 +114,7 @@
         </article>
 
         <article class="ops-card">
-          <div class="ops-card-topline"></div>
+
           <div class="ops-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" role="img" focusable="false">
               <path d="M7 3.5h7l3 3V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -130,7 +131,7 @@
         </article>
 
         <article class="ops-card">
-          <div class="ops-card-topline"></div>
+
           <div class="ops-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" role="img" focusable="false">
               <circle cx="6.5" cy="12" r="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -1235,7 +1236,7 @@
     .ops-page .ops-card .ops-icon svg { width: 23px; height: 23px; }
     .ops-page .ops-card-title { grid-column: 2; font-size: 19px; margin: 0 0 4px; }
     .ops-page .ops-card-text { grid-column: 2; font-size: 14px; line-height: 1.7; }
-    .ops-page .ops-card-topline { width: 3px; height: 100%; }
+    .ops-page .ops-card-topline { display: none !important; }
     .ops-page .ops-panel { padding: 18px 15px; border-radius: 21px; }
     .ops-page .ops-photo { aspect-ratio: 4/3; border-radius: 15px; }
     .ops-page .ops-promise { padding: 31px 16px; border-radius: 21px; }
@@ -1296,5 +1297,113 @@
 </script>
 
 <script src="layout.js?v=20260719-4"></script>
+<style id="ops-mobile-visibility-fix">
+  /* 공통 layout.css의 포인트 레이어가 카드 본문을 덮지 않도록 제거 */
+  .ops-page .ops-card-topline { display: none !important; }
+  .ops-page .ops-card {
+    isolation: isolate;
+    border-top: 3px solid var(--ops-gold) !important;
+  }
+  .ops-page .ops-card > .ops-icon,
+  .ops-page .ops-card > .ops-card-title,
+  .ops-page .ops-card > .ops-card-text {
+    position: relative;
+    z-index: 1;
+    opacity: 1 !important;
+  }
+  body.theme-day .ops-page .ops-grid > .ops-card {
+    background: linear-gradient(145deg,#fffaf0,#f9e8d8) !important;
+    border-top-color: #be8153 !important;
+  }
+  body.theme-night .ops-page .ops-grid > .ops-card {
+    background: linear-gradient(145deg,#332943,#201b37) !important;
+    border-top-color: #c69a69 !important;
+  }
+  body.theme-night .ops-page .ops-card-title { color:#fff4e8 !important; }
+  body.theme-night .ops-page .ops-card-text { color:#e2d7e7 !important; }
+  body.theme-day .ops-page .ops-card-title { color:#3b2c32 !important; }
+  body.theme-day .ops-page .ops-card-text { color:#624c54 !important; }
+
+  .ops-page .ops-hero-mobile-visual { display: none !important; }
+
+  @media (max-width: 768px) {
+    /* 텍스트와 사진을 한 카드 안의 독립 영역으로 분리: 글과 태그가 얼굴을 가리지 않음 */
+    .ops-page .ops-hero-media {
+      display: flex !important;
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0 !important;
+      height: auto !important;
+      background: #faf2e8 !important;
+      overflow: hidden;
+    }
+    body.theme-day .ops-page .ops-hero-media {
+      background: linear-gradient(155deg,#fff8ec,#f1e1d3) !important;
+    }
+    body.theme-night .ops-page .ops-hero-media {
+      background: linear-gradient(155deg,#17142b,#282037) !important;
+    }
+    .ops-page .ops-hero-media .ops-hero-dim,
+    .ops-page .ops-hero-media .ops-hero-shine {
+      display: none !important;
+    }
+    .ops-page .ops-hero-copy {
+      flex: 0 0 auto;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 22px clamp(16px,4.8vw,28px) 18px !important;
+      min-width: 0;
+    }
+    .ops-page .ops-hero-title {
+      font-size: clamp(28px,7.6vw,42px) !important;
+      line-height: 1.17 !important;
+    }
+    .ops-page .ops-hero-text {
+      line-height: 1.62 !important;
+      font-size: clamp(14px,3.6vw,16px) !important;
+      margin-top: 14px;
+      max-width: 100%;
+    }
+    .ops-page .ops-hero-tags { margin-top: 16px; gap: 6px; }
+    .ops-page .ops-hero-tag { font-size: 11px !important; min-height: 28px; padding: 5px 9px; }
+    .ops-page .ops-hero-media > .ops-hero-mobile-visual {
+      display: block !important;
+      position: relative;
+      width: 100%;
+      height: clamp(190px,61vw,290px);
+      flex: 0 0 auto;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background-image: linear-gradient(180deg,rgba(250,242,232,.25),rgba(250,242,232,0) 28%),var(--hero-img-mobile,var(--hero-img)) !important;
+      background-size: 100% 100%,cover !important;
+      background-position: center,center 88% !important;
+      background-repeat: no-repeat !important;
+      opacity: 1 !important;
+      pointer-events: none;
+    }
+    body.theme-night .ops-page .ops-hero-media > .ops-hero-mobile-visual {
+      background-image: linear-gradient(180deg,rgba(40,32,55,.48),rgba(23,20,43,0) 30%),var(--hero-img-mobile,var(--hero-img)) !important;
+    }
+    body.theme-day .ops-page .ops-hero-media > .ops-hero-mobile-visual {
+      background-image: linear-gradient(180deg,rgba(241,225,211,.45),rgba(241,225,211,0) 30%),var(--hero-img-mobile,var(--hero-img)) !important;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .ops-page .ops-grid > .ops-card {
+      border-top: 1px solid var(--ops-line) !important;
+      border-left: 3px solid var(--ops-gold) !important;
+    }
+    body.theme-night .ops-page .ops-grid > .ops-card {
+      border-top-color: var(--ops-line) !important;
+      border-left-color: #c69a69 !important;
+    }
+    body.theme-day .ops-page .ops-grid > .ops-card {
+      border-top-color: var(--ops-line) !important;
+      border-left-color: #be8153 !important;
+    }
+  }
+</style>
 </body>
 </html>
