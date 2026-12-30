@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "description": "연도별 1일 급여 수가(원). 요양원: 노인요양시설, 주간보호: 8시간 이상~10시간 미만. 새 연도 자료 확인 후 entries에 항목을 추가하세요. 기존 연도는 유지하세요.",
+  "entries": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "sourceLabel": "2026년 장기요양 수가 (보건복지부 2026.10.30. 비교표)",
+      "sourceUrl": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+      "nursing": {
+        "1등급": 93070,
+        "2등급": 86340,
+        "3·4·5등급": 81540
+      },
+      "daycare": {
+        "2등급": 64590,
+        "3등급": 59640,
+        "4등급": 58010,
+        "5등급": 56360
+      }
+    },
+    {
+      "year": 2027,
+      "effectiveFrom": "2027-01-01",
+      "sourceLabel": "보건복지부 2026.10.30. 장기요양위원회 의결 자료 · 붙임 2",
+      "sourceUrl": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+      "nursing": {
+        "1등급": 96380,
+        "2등급": 89410,
+        "3·4·5등급": 84440
+      },
+      "daycare": {
+        "2등급": 66870,
+        "3등급": 61750,
+        "4등급": 60060,
+        "5등급": 58350
+      }
+    }
+  ]
+}

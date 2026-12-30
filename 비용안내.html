@@ -850,6 +850,19 @@
       </div>
     </div>
 
+    <section class="dsw-fee__yearbar" aria-label="수가 적용 연도">
+      <div class="dsw-fee__yearcopy">
+        <label for="dswFeeYear">수가 적용 연도</label>
+        <p id="dswFeeStatus" aria-live="polite">2027년 1월 1일 적용 예정 수가</p>
+        <a id="dswFeeSource" href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374" target="_blank" rel="noopener noreferrer">보건복지부 수가 발표 자료</a>
+      </div>
+      <select id="dswFeeYear">
+        <option value="2026">2026년</option>
+        <option value="2027" selected>2027년</option>
+      </select>
+      <noscript><p>자바스크립트가 꺼져 있어 2027년 예정 수가표만 표시됩니다. 계산기는 사용할 수 없습니다.</p></noscript>
+    </section>
+
     <div class="dsw-fee__tabs" role="tablist" aria-label="비용 안내 탭">
       <button type="button" class="dsw-fee__tab" id="dswTabNursing" aria-selected="true">
         요양원 비용
@@ -870,7 +883,7 @@
         </div>
 
         <h2 class="dsw-fee__title">
-          <span>2026년</span> <span class="accent">요양원</span> 수가표
+          <span class="dsw-fee__year">2027년</span> <span class="accent">요양원</span> 수가표
         </h2>
         <div class="dsw-fee__subtitleWrap">
           <span class="dsw-fee__subtitle">등급별 수가 · 본인부담금 안내</span>
@@ -880,11 +893,11 @@
 
       <div class="dsw-fee__card">
         <div class="dsw-fee__scroll">
-          <table class="dsw-fee__table" aria-label="2026년 요양원 수가표">
+          <table class="dsw-fee__table" aria-label="2027년 요양원 수가표">
             <thead class="dsw-fee__thead">
               <tr>
                 <th class="th-grade">등급</th>
-                <th class="th-fee">2026년<br>수가</th>
+                <th class="th-fee">2027년<br>수가</th>
                 <th class="th-a">본인부담금<br>(20%)</th>
                 <th class="th-b">본인부담금<br>(12%)</th>
                 <th class="th-c">본인부담금<br>(8%)</th>
@@ -893,24 +906,24 @@
             <tbody class="dsw-fee__tbody">
               <tr>
                 <td class="col-grade" data-label="등급">1등급</td>
-                <td class="col-fee" data-label="2026년 수가">93,070원</td>
-                <td data-label="본인부담금 20%">18,614원</td>
-                <td data-label="본인부담금 12%">11,168원</td>
-                <td data-label="본인부담금 8%">7,446원</td>
+                <td class="col-fee" data-label="2027년 수가">96,380원</td>
+                <td data-label="본인부담금 20%">19,276원</td>
+                <td data-label="본인부담금 12%">11,566원</td>
+                <td data-label="본인부담금 8%">7,710원</td>
               </tr>
               <tr>
                 <td class="col-grade" data-label="등급">2등급</td>
-                <td class="col-fee" data-label="2026년 수가">86,340원</td>
-                <td data-label="본인부담금 20%">17,268원</td>
-                <td data-label="본인부담금 12%">10,361원</td>
-                <td data-label="본인부담금 8%">6,907원</td>
+                <td class="col-fee" data-label="2027년 수가">89,410원</td>
+                <td data-label="본인부담금 20%">17,882원</td>
+                <td data-label="본인부담금 12%">10,729원</td>
+                <td data-label="본인부담금 8%">7,153원</td>
               </tr>
               <tr>
                 <td class="col-grade" data-label="등급">3·4·5등급</td>
-                <td class="col-fee" data-label="2026년 수가">81,540원</td>
-                <td data-label="본인부담금 20%">16,308원</td>
-                <td data-label="본인부담금 12%">9,785원</td>
-                <td data-label="본인부담금 8%">6,523원</td>
+                <td class="col-fee" data-label="2027년 수가">84,440원</td>
+                <td data-label="본인부담금 20%">16,888원</td>
+                <td data-label="본인부담금 12%">10,133원</td>
+                <td data-label="본인부담금 8%">6,755원</td>
               </tr>
             </tbody>
           </table>
@@ -934,7 +947,7 @@
         </div>
 
         <h2 class="dsw-fee__title">
-          <span>2026년</span> <span class="accent">주간보호</span> 수가표
+          <span class="dsw-fee__year">2027년</span> <span class="accent">주간보호</span> 수가표
         </h2>
         <div class="dsw-fee__subtitleWrap">
           <span class="dsw-fee__subtitle">8시간 이상 ~ 10시간 미만 기준</span>
@@ -944,11 +957,11 @@
 
       <div class="dsw-fee__card">
         <div class="dsw-fee__scroll">
-          <table class="dsw-fee__table" aria-label="2026년 주간보호 수가표">
+          <table class="dsw-fee__table" aria-label="2027년 주간보호 수가표">
             <thead class="dsw-fee__thead">
               <tr>
                 <th class="th-grade">등급</th>
-                <th class="th-fee">2026년<br>수가</th>
+                <th class="th-fee">2027년<br>수가</th>
                 <th class="th-a">본인부담금<br>(15%)</th>
                 <th class="th-b">본인부담금<br>(9%)</th>
                 <th class="th-c">본인부담금<br>(6%)</th>
@@ -957,31 +970,31 @@
             <tbody class="dsw-fee__tbody">
               <tr>
                 <td class="col-grade" data-label="등급">2등급</td>
-                <td class="col-fee" data-label="2026년 수가">64,590원</td>
-                <td data-label="본인부담금 15%">9,689원</td>
-                <td data-label="본인부담금 9%">5,813원</td>
-                <td data-label="본인부담금 6%">3,875원</td>
+                <td class="col-fee" data-label="2027년 수가">66,870원</td>
+                <td data-label="본인부담금 15%">10,031원</td>
+                <td data-label="본인부담금 9%">6,018원</td>
+                <td data-label="본인부담금 6%">4,012원</td>
               </tr>
               <tr>
                 <td class="col-grade" data-label="등급">3등급</td>
-                <td class="col-fee" data-label="2026년 수가">59,640원</td>
-                <td data-label="본인부담금 15%">8,946원</td>
-                <td data-label="본인부담금 9%">5,368원</td>
-                <td data-label="본인부담금 6%">3,578원</td>
+                <td class="col-fee" data-label="2027년 수가">61,750원</td>
+                <td data-label="본인부담금 15%">9,263원</td>
+                <td data-label="본인부담금 9%">5,558원</td>
+                <td data-label="본인부담금 6%">3,705원</td>
               </tr>
               <tr>
                 <td class="col-grade" data-label="등급">4등급</td>
-                <td class="col-fee" data-label="2026년 수가">58,010원</td>
-                <td data-label="본인부담금 15%">8,702원</td>
-                <td data-label="본인부담금 9%">5,221원</td>
-                <td data-label="본인부담금 6%">3,481원</td>
+                <td class="col-fee" data-label="2027년 수가">60,060원</td>
+                <td data-label="본인부담금 15%">9,009원</td>
+                <td data-label="본인부담금 9%">5,405원</td>
+                <td data-label="본인부담금 6%">3,604원</td>
               </tr>
               <tr>
                 <td class="col-grade" data-label="등급">5등급</td>
-                <td class="col-fee" data-label="2026년 수가">56,360원</td>
-                <td data-label="본인부담금 15%">8,454원</td>
-                <td data-label="본인부담금 9%">5,072원</td>
-                <td data-label="본인부담금 6%">3,382원</td>
+                <td class="col-fee" data-label="2027년 수가">58,350원</td>
+                <td data-label="본인부담금 15%">8,753원</td>
+                <td data-label="본인부담금 9%">5,252원</td>
+                <td data-label="본인부담금 6%">3,501원</td>
               </tr>
             </tbody>
           </table>
@@ -989,7 +1002,7 @@
 
         <div class="dsw-fee__note">
           💡 본 표는 8시간 이상 ~ 10시간 미만 이용 기준의 예시입니다.<br>
-          실제 비용은 이용 시간, 등급, 감경 여부에 따라 달라질 수 있습니다.
+          실제 비용은 이용 시간, 등급, 감경 여부, 재가급여 월 한도액 및 가산 등에 따라 달라질 수 있습니다.
         </div>
       </div>
     </article>
@@ -1013,7 +1026,7 @@
         <ul class="dsw-fee__miniList">
           <li>요양원 일반 본인부담 <span>20%</span></li>
           <li>주간보호 일반 본인부담 <span>15%</span></li>
-          <li>계산 기준 <span>요양원 7일 / 주간보호 선택일</span></li>
+          <li>계산 기준 <span>월 실제 이용일수</span></li>
         </ul>
       </section>
     </div>
@@ -1046,16 +1059,40 @@
         </div>
 
         <div class="dsw-fee__field" id="calcDaysField">
-          <label for="calcDays">주 이용일자</label>
+          <label for="calcDays">월 이용일수</label>
           <select id="calcDays">
-            <option value="1">주 1일</option>
-            <option value="2">주 2일</option>
-            <option value="3">주 3일</option>
-            <option value="4">주 4일</option>
-            <option value="5" selected>주 5일</option>
-            <option value="6">주 6일</option>
-          
-          </select>
+            <option value="1">1일</option>
+            <option value="2">2일</option>
+            <option value="3">3일</option>
+            <option value="4">4일</option>
+            <option value="5">5일</option>
+            <option value="6">6일</option>
+            <option value="7">7일</option>
+            <option value="8">8일</option>
+            <option value="9">9일</option>
+            <option value="10">10일</option>
+            <option value="11">11일</option>
+            <option value="12">12일</option>
+            <option value="13">13일</option>
+            <option value="14">14일</option>
+            <option value="15">15일</option>
+            <option value="16">16일</option>
+            <option value="17">17일</option>
+            <option value="18">18일</option>
+            <option value="19">19일</option>
+            <option value="20">20일</option>
+            <option value="21">21일</option>
+            <option value="22">22일</option>
+            <option value="23">23일</option>
+            <option value="24">24일</option>
+            <option value="25">25일</option>
+            <option value="26">26일</option>
+            <option value="27">27일</option>
+            <option value="28">28일</option>
+            <option value="29">29일</option>
+            <option value="30" selected>30일</option>
+            <option value="31">31일</option>
+            </select>
         </div>
       </div>
 
@@ -1089,337 +1126,220 @@
       </div>
 
       <p class="dsw-fee__calcNote" id="calcNote">
-        ※ 계산기는 요양원 7일 상주 기준의 단순 예상 금액입니다. 실제 청구 금액은 이용일수, 감경 자격, 식사·간식 제공 횟수에 따라 달라질 수 있습니다.
+        ※ 선택한 월 이용일수와 식사·간식 횟수 기준의 예상 금액입니다. 실제 청구 금액은 이용 내역과 감경 자격에 따라 달라질 수 있습니다.
       </p>
     </section>
   </div>
 
   <script>
     (function(){
+      "use strict";
       var root = document.getElementById("dswFeeDesktop");
       if (!root) return;
+      var id = function(name){return document.getElementById(name);};
+      var config = window.DSW_COST_PAGE || {};
+      root.querySelectorAll(".brandText").forEach(function(node){node.textContent=config.BRAND||"더수원";});
+      var tel=(config.TEL||"").replace(/[^0-9]/g,"");
+      root.querySelectorAll(".callBtn").forEach(function(node){node.href=tel?"tel:"+tel:"#";});
 
-      var cfg = window.DSW_COST_PAGE || {};
-      var brandNodes = root.querySelectorAll(".brandText");
-      var callNodes = root.querySelectorAll(".callBtn");
-
-      brandNodes.forEach(function(node){
-        node.textContent = cfg.BRAND || "더수원";
-      });
-
-      var tel = (cfg.TEL || "").replace(/[^0-9]/g, "");
-      var telHref = tel ? "tel:" + tel : "#";
-
-      callNodes.forEach(function(node){
-        node.href = telHref;
-      });
-
-      var tabN = document.getElementById("dswTabNursing");
-      var tabD = document.getElementById("dswTabDaycare");
-      var panelN = document.getElementById("dswPanelNursing");
-      var panelD = document.getElementById("dswPanelDaycare");
-
-      var calcService = document.getElementById("calcService");
-      var calcGrade = document.getElementById("calcGrade");
-      var calcRate = document.getElementById("calcRate");
-      var calcDays = document.getElementById("calcDays");
-      var calcDaysField = document.getElementById("calcDaysField");
-
-      var breakfast = document.getElementById("breakfast");
-      var snackAm = document.getElementById("snackAm");
-      var snackPm = document.getElementById("snackPm");
-      var lunch = document.getElementById("lunch");
-      var dinner = document.getElementById("dinner");
-
-      var breakfastLabel = document.getElementById("breakfastLabel");
-      var snackAmLabel = document.getElementById("snackAmLabel");
-      var snackPmLabel = document.getElementById("snackPmLabel");
-      var lunchLabel = document.getElementById("lunchLabel");
-      var dinnerLabel = document.getElementById("dinnerLabel");
-
-      var breakfastText = document.getElementById("breakfastText");
-      var snackAmText = document.getElementById("snackAmText");
-      var snackPmText = document.getElementById("snackPmText");
-      var lunchText = document.getElementById("lunchText");
-      var dinnerText = document.getElementById("dinnerText");
-
-      var nonpayTitle = document.getElementById("nonpayTitle");
-      var nonpayDesc = document.getElementById("nonpayDesc");
-      var nonpayGuideList = document.getElementById("nonpayGuideList");
-      var calcNote = document.getElementById("calcNote");
-
-      var resultCare = document.getElementById("resultCare");
-      var resultNonpay = document.getElementById("resultNonpay");
-      var resultTotal = document.getElementById("resultTotal");
-
-      var rateData = {
-        daycare: {
-          grades: {
-            "2등급": 64590,
-            "3등급": 59640,
-            "4등급": 58010,
-            "5등급": 56360
-          },
-          rates: {
-            "일반 15%": 0.15,
-            "감경 9%": 0.09,
-            "감경 6%": 0.06
-          }
-        },
-        nursing: {
-          grades: {
-            "1등급": 93070,
-            "2등급": 86340,
-            "3·4·5등급": 81540
-          },
-          rates: {
-            "일반 20%": 0.20,
-            "감경 12%": 0.12,
-            "감경 8%": 0.08
-          }
-        }
+      // 수가의 원본: 같은 폴더의 dsw-fees.json. 파일이 없더라도 내장 자료로 작동합니다.
+      var fallback = {"schemaVersion":1,"description":"연도별 1일 급여 수가(원). 요양원: 노인요양시설, 주간보호: 8시간 이상~10시간 미만. 새 연도 자료 확인 후 entries에 항목을 추가하세요. 기존 연도는 유지하세요.","entries":[{"year":2026,"effectiveFrom":"2026-01-01","sourceLabel":"2026년 장기요양 수가 (보건복지부 2026.10.30. 비교표)","sourceUrl":"https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374","nursing":{"1등급":93070,"2등급":86340,"3·4·5등급":81540},"daycare":{"2등급":64590,"3등급":59640,"4등급":58010,"5등급":56360}},{"year":2027,"effectiveFrom":"2027-01-01","sourceLabel":"보건복지부 2026.10.30. 장기요양위원회 의결 자료 · 붙임 2","sourceUrl":"https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374","nursing":{"1등급":96380,"2등급":89410,"3·4·5등급":84440},"daycare":{"2등급":66870,"3등급":61750,"4등급":60060,"5등급":58350}}]};
+      var entries = fallback.entries.slice();
+      var grades = {nursing:["1등급","2등급","3·4·5등급"],daycare:["2등급","3등급","4등급","5등급"]};
+      var rates = {nursing:{"일반 20%":20,"감경 12%":12,"감경 8%":8},daycare:{"일반 15%":15,"감경 9%":9,"감경 6%":6}};
+      // 기관 비급여 단일 설정: 안내표, 체크박스, 계산 결과 모두 동일한 값을 사용.
+      var nonpay = {
+        nursing:{breakfast:3500,snackAm:1000,lunch:3500,snackPm:1000,dinner:3500},
+        daycare:{breakfast:0,snackAm:1000,lunch:4000,snackPm:1000,dinner:3800}
       };
+      var itemNames={breakfast:"아침 식사",snackAm:"오전 간식",lunch:"점심 식사",snackPm:"오후 간식",dinner:"저녁 식사"};
+      var shortNames={breakfast:"아침",snackAm:"오전 간식",lunch:"점심",snackPm:"오후 간식",dinner:"저녁"};
+      var itemKeys=Object.keys(itemNames);
+      var tabN=id("dswTabNursing"),tabD=id("dswTabDaycare");
+      var panelN=id("dswPanelNursing"),panelD=id("dswPanelDaycare");
+      var yearSelect=id("dswFeeYear"), status=id("dswFeeStatus"), sourceLink=id("dswFeeSource");
+      var calcService=id("calcService"),calcGrade=id("calcGrade"),calcRate=id("calcRate"),calcDays=id("calcDays");
+      var currentEntry=entries[1];
+      var userChoseYear=false;
+      var currentService="nursing";
 
-      var nonpayData = {
-        nursing: {
-          breakfast: 3500,
-          snackAm: 1000,
-          snackPm: 1000,
-          lunch: 3500,
-          dinner: 3500
-        },
-        daycare: {
-          breakfast: 0,
-          snackAm: 1000,
-          snackPm: 1000,
-          lunch: 4000,
-          dinner: 3500
-        }
-      };
-
-      var nonpayGuideData = {
-        nursing: {
-          title: "요양원 비급여 항목 안내",
-          desc: "요양원 식사비와 간식비는 장기요양보험 급여에 포함되지 않는 비급여 항목입니다. 실제 이용한 횟수에 따라 별도 청구됩니다.",
-          items: [
-            ["아침 식사", "3,500원"],
-            ["오전 간식", "1,000원"],
-            ["점심 식사", "3,500원"],
-            ["오후 간식", "1,000원"],
-            ["저녁 식사", "3,500원"]
-          ]
-        },
-        daycare: {
-          title: "주간보호 비급여 항목 안내",
-          desc: "주간보호 식사비와 간식비는 장기요양보험 급여에 포함되지 않는 비급여 항목입니다. 실제 이용한 횟수에 따라 별도 청구됩니다.",
-          items: [
-            ["오전 간식", "1,000원"],
-            ["오후 간식", "1,000원"],
-            ["점심 식사", "4,000원"],
-            ["저녁 식사", "3,500원"]
-          ]
-        }
-      };
-
-      function money(value){
-        return Math.round(value).toLocaleString("ko-KR") + "원";
-      }
-
-      function fillSelect(select, items){
-        select.innerHTML = "";
-
+      function money(value){return Math.round(value).toLocaleString("ko-KR")+"원";}
+      function fillSelect(select,items,previous){
+        select.replaceChildren();
         items.forEach(function(item){
-          var option = document.createElement("option");
-          option.value = item;
-          option.textContent = item;
+          var option=document.createElement("option");
+          option.value=item;
+          option.textContent=item;
           select.appendChild(option);
         });
+        if(items.indexOf(previous)!==-1)select.value=previous;
       }
-
-      function setVisible(el, visible){
-        el.style.display = visible ? "flex" : "none";
+      function koreaDate(){
+        // 한국 표준시 기준으로 시행일을 비교 (서버/방문자 시간대와 무관).
+        return new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);
       }
-
-      function renderNonpayGuide(service){
-        var guide = nonpayGuideData[service];
-
-        nonpayTitle.textContent = guide.title;
-        nonpayDesc.textContent = guide.desc;
-        nonpayGuideList.innerHTML = "";
-
-        guide.items.forEach(function(item){
-          var li = document.createElement("li");
-          li.innerHTML = item[0] + " <span>" + item[1] + "</span>";
-          nonpayGuideList.appendChild(li);
+      function validEntry(e){
+        return e && Number.isInteger(e.year) && e.year>=2026 && e.year<=2200 &&
+          e.effectiveFrom===String(e.year)+"-01-01" &&
+          typeof e.sourceLabel==="string" && e.sourceLabel.trim().length>0 &&
+          typeof e.sourceUrl==="string" && /^https:\/\//.test(e.sourceUrl) &&
+          ["nursing","daycare"].every(function(service){
+            return e[service] && grades[service].every(function(g){
+              return Number.isSafeInteger(e[service][g]) && e[service][g]>0 && e[service][g]<1000000;
+            });
+          });
+      }
+      function defaultEntry(){
+        var today=koreaDate();
+        // 연말에는 이용 상담을 위해 2027년을 미리 표시. 이후에는 실제 시행일 기준.
+        if(today>="2026-10-30" && today<"2027-01-01"){
+          return entries.find(function(e){return e.year===2027;}) || entries[0];
+        }
+        return entries.filter(function(e){return e.effectiveFrom<=today;}).pop() || entries[0];
+      }
+      function updateYearOptions(){
+        yearSelect.replaceChildren();
+        entries.forEach(function(e){
+          var option=document.createElement("option");
+          option.value=String(e.year);
+          option.textContent=e.year+"년"+(e.effectiveFrom>koreaDate()?" (예정)":"");
+          yearSelect.appendChild(option);
         });
       }
-
-      function updateNonpayOptions(service){
-        if (service === "nursing") {
-          calcDaysField.style.display = "none";
-          calcDays.value = "7";
-
-          breakfastText.textContent = "아침 3,500원";
-          snackAmText.textContent = "오전 간식 1,000원";
-          snackPmText.textContent = "오후 간식 1,000원";
-          lunchText.textContent = "점심 3,500원";
-          dinnerText.textContent = "저녁 3,500원";
-
-          setVisible(breakfastLabel, true);
-          setVisible(snackAmLabel, true);
-          setVisible(snackPmLabel, true);
-          setVisible(lunchLabel, true);
-          setVisible(dinnerLabel, true);
-
-          breakfast.checked = true;
-          snackAm.checked = true;
-          snackPm.checked = true;
-          lunch.checked = true;
-          dinner.checked = true;
-
-          calcNote.textContent = "※ 계산기는 요양원 7일 상주 기준의 단순 예상 금액입니다. 실제 청구 금액은 감경 자격, 식사·간식 제공 횟수에 따라 달라질 수 있습니다.";
-        } else {
-          calcDaysField.style.display = "flex";
-          calcDays.value = "5";
-
-          breakfastText.textContent = "아침 3,500원";
-          snackAmText.textContent = "오전 간식 1,000원";
-          snackPmText.textContent = "오후 간식 1,000원";
-          lunchText.textContent = "점심 4,000원";
-          dinnerText.textContent = "저녁 3,500원";
-
-          setVisible(breakfastLabel, false);
-          setVisible(snackAmLabel, true);
-          setVisible(snackPmLabel, true);
-          setVisible(lunchLabel, true);
-          setVisible(dinnerLabel, true);
-
-          breakfast.checked = false;
-          snackAm.checked = true;
-          snackPm.checked = true;
-          lunch.checked = true;
-          dinner.checked = false;
-
-          calcNote.textContent = "※ 계산기는 주 이용일 × 4주 기준의 단순 예상 금액입니다. 실제 청구 금액은 이용일수, 이용시간, 감경 자격, 식사·간식 제공 횟수에 따라 달라질 수 있습니다.";
-        }
+      function renderTables(){
+        var year=currentEntry.year;
+        [{panel:panelN,label:"요양원",service:"nursing"},{panel:panelD,label:"주간보호",service:"daycare"}].forEach(function(view){
+          view.panel.querySelector(".dsw-fee__year").textContent=year+"년";
+          var table=view.panel.querySelector("table");
+          table.setAttribute("aria-label",year+"년 "+view.label+" 수가표");
+          var th=table.querySelector(".th-fee");
+          th.replaceChildren(document.createTextNode(year+"년"),document.createElement("br"),document.createTextNode("수가"));
+          var percents=Object.values(rates[view.service]);
+          table.querySelectorAll("tbody tr").forEach(function(row){
+            var grade=row.cells[0].textContent.trim();
+            var daily=currentEntry[view.service][grade];
+            row.cells[1].textContent=money(daily);
+            row.cells[1].setAttribute("data-label",year+"년 수가");
+            percents.forEach(function(p,i){
+              row.cells[i+2].textContent=money(daily*p/100);
+            });
+          });
+        });
       }
-
-      function updateCalculatorOptions(){
-        var service = calcService.value;
-        var data = rateData[service];
-
-        fillSelect(calcGrade, Object.keys(data.grades));
-        fillSelect(calcRate, Object.keys(data.rates));
-
-        updateNonpayOptions(service);
-        renderNonpayGuide(service);
+      function selectYear(entry){
+        if(!entry)return;
+        currentEntry=entry;
+        yearSelect.value=String(entry.year);
+        var today=koreaDate(), currentYear=Number(today.slice(0,4));
+        if(entry.effectiveFrom>today){
+          status.textContent=entry.year+"년 1월 1일 적용 예정 · 사전 안내";
+        }else if(entry.year<currentYear && !entries.some(function(e){return e.year===currentYear;})){
+          status.textContent=entry.year+"년 확인 수가 · "+currentYear+"년 최신 수가 확인 필요";
+        }else if(entry.year<currentYear){
+          status.textContent=entry.year+"년 과거 수가 · 비교용";
+        }else{
+          status.textContent=entry.year+"년 1월 1일 적용 기준";
+        }
+        sourceLink.textContent=entry.sourceLabel;
+        sourceLink.href=entry.sourceUrl;
+        renderTables();
         calculate();
       }
-
+      function renderNonpay(service){
+        var name=service==="nursing"?"요양원":"주간보호";
+        id("nonpayTitle").textContent=name+" 비급여 항목 안내";
+        id("nonpayDesc").textContent=name+" 식사비와 간식비는 장기요양보험 급여에 포함되지 않는 비급여 항목입니다. 실제 이용한 횟수에 따라 별도 청구됩니다.";
+        var list=id("nonpayGuideList");
+        list.replaceChildren();
+        itemKeys.forEach(function(key){
+          var price=nonpay[service][key],enabled=price>0;
+          var label=id(key+"Label"), input=id(key);
+          label.style.display=enabled?"flex":"none";
+          input.disabled=!enabled;
+          id(key+"Text").textContent=shortNames[key]+" "+money(price);
+          input.checked=enabled && (service==="nursing" || key!=="dinner");
+          if(!enabled)return;
+          var li=document.createElement("li"), span=document.createElement("span");
+          li.appendChild(document.createTextNode(itemNames[key]+" "));
+          span.textContent=money(price);li.appendChild(span);list.appendChild(li);
+        });
+        id("calcNote").textContent=service==="nursing"
+          ?"※ 선택한 월 이용일수 및 체크한 비급여 항목 기준입니다. 실제 청구액은 감경 자격과 이용 내역 등에 따라 달라질 수 있습니다."
+          :"※ 8시간 이상~10시간 미만, 선택한 월 이용일수 및 체크한 비급여 항목 기준입니다. 재가급여 월 한도 초과액, 가산 등은 반영하지 않은 예상액입니다.";
+      }
       function calculate(){
-        var service = calcService.value;
-        var grade = calcGrade.value;
-        var rate = calcRate.value;
-        var days = service === "nursing" ? 7 : Number(calcDays.value || 0);
-        var monthDays = days * 4;
-
-        var dailyFee = rateData[service].grades[grade] || 0;
-        var rateValue = rateData[service].rates[rate] || 0;
-
-        var monthlyCare = dailyFee * rateValue * monthDays;
-
-        var dailyNonpay = 0;
-        var nonpay = nonpayData[service];
-
-        if (breakfast.checked) dailyNonpay += nonpay.breakfast;
-        if (snackAm.checked) dailyNonpay += nonpay.snackAm;
-        if (snackPm.checked) dailyNonpay += nonpay.snackPm;
-        if (lunch.checked) dailyNonpay += nonpay.lunch;
-        if (dinner.checked) dailyNonpay += nonpay.dinner;
-
-        var monthlyNonpay = dailyNonpay * monthDays;
-        var total = monthlyCare + monthlyNonpay;
-
-        resultCare.textContent = money(monthlyCare);
-        resultNonpay.textContent = money(monthlyNonpay);
-        resultTotal.textContent = money(total);
+        var service=calcService.value || "nursing";
+        var grade=calcGrade.value, rate=rates[service][calcRate.value];
+        var days=Number(calcDays.value);
+        if(!currentEntry[service][grade]||!rate||!Number.isInteger(days)||days<1||days>31)return;
+        // 일 수가 × 이용일수에 본인부담률 적용 후 원 단위 반올림.
+        // 일일 표시액을 먼저 반올림해 곱하지 않습니다.
+        var care=Math.round(currentEntry[service][grade]*days*rate/100);
+        var daily=0;
+        itemKeys.forEach(function(key){if(id(key).checked&&!id(key).disabled)daily+=nonpay[service][key];});
+        var extra=daily*days;
+        id("resultCare").textContent=money(care);
+        id("resultNonpay").textContent=money(extra);
+        id("resultTotal").textContent=money(care+extra);
       }
-
-      function activate(target){
-        var isNursing = target === "nursing";
-
-        tabN.setAttribute("aria-selected", isNursing ? "true" : "false");
-        tabD.setAttribute("aria-selected", isNursing ? "false" : "true");
-
-        panelN.classList.toggle("dsw-fee__hidden", !isNursing);
-        panelD.classList.toggle("dsw-fee__hidden", isNursing);
-
-        calcService.value = isNursing ? "nursing" : "daycare";
-        updateCalculatorOptions();
+      function activate(service){
+        var n=service==="nursing";
+        currentService=service;
+        tabN.setAttribute("aria-selected",String(n));
+        tabD.setAttribute("aria-selected",String(!n));
+        panelN.classList.toggle("dsw-fee__hidden",!n);
+        panelD.classList.toggle("dsw-fee__hidden",n);
+        calcService.value=service;
+        fillSelect(calcGrade,grades[service],calcGrade.value);
+        fillSelect(calcRate,Object.keys(rates[service]),calcRate.value);
+        calcDays.value=n?"30":"20";
+        renderNonpay(service);
+        calculate();
       }
-
-      tabN.addEventListener("click", function(){
-        activate("nursing");
-      });
-
-      tabD.addEventListener("click", function(){
-        activate("daycare");
-      });
-
+      tabN.addEventListener("click",function(){activate("nursing");});
+      tabD.addEventListener("click",function(){activate("daycare");});
+      calcService.addEventListener("change",function(){activate(calcService.value);});
+      [calcGrade,calcRate,calcDays].concat(itemKeys.map(id)).forEach(function(el){el.addEventListener("change",calculate);});
       root.querySelectorAll(".dsw-fee__tbody tr").forEach(function(row){
-        row.setAttribute("tabindex", "0");
-        row.setAttribute("role", "button");
-        row.setAttribute("aria-expanded", "false");
-
-        row.addEventListener("click", function(){
-          if (window.innerWidth > 767) return;
-
-          var tbody = row.closest(".dsw-fee__tbody");
-          var isOpen = row.classList.contains("is-open");
-
+        row.setAttribute("tabindex","0");
+        row.setAttribute("aria-expanded","false");
+        row.addEventListener("click",function(){
+          if(window.innerWidth>767)return;
+          var tbody=row.closest(".dsw-fee__tbody"),isOpen=row.classList.contains("is-open");
           tbody.querySelectorAll("tr").forEach(function(other){
-            other.classList.remove("is-open");
-            other.setAttribute("aria-expanded", "false");
+            other.classList.remove("is-open");other.setAttribute("aria-expanded","false");
           });
-
-          if (!isOpen) {
-            row.classList.add("is-open");
-            row.setAttribute("aria-expanded", "true");
-          }
+          if(!isOpen){row.classList.add("is-open");row.setAttribute("aria-expanded","true");}
         });
-
-        row.addEventListener("keydown", function(e){
-          if (window.innerWidth > 767) return;
-
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            row.click();
-          }
+        row.addEventListener("keydown",function(e){
+          if(window.innerWidth<=767&&(e.key==="Enter"||e.key===" ")){e.preventDefault();row.click();}
         });
       });
-
-      [
-        calcService,
-        calcGrade,
-        calcRate,
-        calcDays,
-        breakfast,
-        snackAm,
-        snackPm,
-        lunch,
-        dinner
-      ].forEach(function(el){
-        el.addEventListener("change", function(){
-          if (el === calcService) {
-            var target = calcService.value;
-            activate(target);
-          } else {
-            calculate();
-          }
-        });
+      yearSelect.addEventListener("change",function(){
+        userChoseYear=true;
+        selectYear(entries.find(function(e){return e.year===Number(yearSelect.value);}));
       });
+      updateYearOptions();
+      activate(currentService);
+      selectYear(defaultEntry());
 
-      activate("nursing");
+      // 매 페이지 방문 시 새 수가 파일 확인. 유효하지 않거나 통신이 실패하면 내장 수가 유지.
+      if(typeof fetch==="function" && location.protocol!=="file:"){
+        fetch("dsw-fees.json",{cache:"no-store",credentials:"same-origin"})
+          .then(function(response){if(!response.ok)throw Error("수가 파일을 불러오지 못했습니다.");return response.json();})
+          .then(function(data){
+            if(!data||data.schemaVersion!==1||!Array.isArray(data.entries)||!data.entries.length||
+               !data.entries.every(validEntry)||new Set(data.entries.map(function(e){return e.year;})).size!==data.entries.length)
+              throw Error("수가 파일 형식 확인 필요");
+            var byYear=new Map(entries.map(function(e){return [e.year,e];}));
+            data.entries.forEach(function(e){byYear.set(e.year,e);});
+            entries=Array.from(byYear.values()).sort(function(a,b){return a.year-b.year;});
+            var previous=currentEntry.year;
+            updateYearOptions();
+            selectYear(userChoseYear?entries.find(function(e){return e.year===previous;}):defaultEntry());
+          })
+          .catch(function(){/* 내장 2026/2027 자료를 유지합니다. */});
+      }
     })();
   </script>
 </section>
@@ -1526,6 +1446,26 @@
     body.theme-day .dsw-fee__tbody tr{background:linear-gradient(145deg,#fffaf0,#f7dec2)!important;}
     body.theme-night .dsw-fee__tbody tr{background:linear-gradient(145deg,#392a4f,#191636)!important;border-color:var(--dsw-border)!important;}
   }
+</style>
+
+<style id="fee-year-controls">
+  .dsw-fee__yearbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px;padding:16px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.65);}
+  .dsw-fee__yearcopy{min-width:0;display:flex;flex-direction:column;gap:4px;}
+  .dsw-fee__yearcopy label{font-size:15px;font-weight:900;color:var(--deep);}
+  .dsw-fee__yearcopy p{font-size:13px;line-height:1.55;font-weight:700;margin:0;color:var(--deep);}
+  .dsw-fee__yearcopy a{font-size:12px;line-height:1.5;color:var(--green);text-decoration:underline;text-underline-offset:3px;word-break:keep-all;}
+  .dsw-fee__yearbar select{flex:0 0 auto;max-width:100%;width:auto;min-width:126px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--deep);font:inherit;font-size:14px;font-weight:800;}
+  body.theme-day .dsw-fee__yearbar{background:rgba(255,250,240,.8);border-color:var(--dsw-border);}
+  body.theme-night .dsw-fee__yearbar{background:rgba(38,31,65,.88);border-color:var(--dsw-border);}
+  body.theme-day .dsw-fee__yearbar select{background:#fffaf0;color:#3b2c32;}
+  body.theme-night .dsw-fee__yearbar select{background:#2f274c;color:#f7edf1;}
+  body.theme-day .dsw-fee__yearcopy p{color:#624d54;}
+  body.theme-night .dsw-fee__yearcopy p{color:#e7dce8;}
+  body.theme-night .dsw-fee__tbody td::before{color:#dfccdf;}
+  body.theme-night .dsw-fee__tbody tr::after{background:#392a4f;color:#ffe7c1;border-color:rgba(255,225,211,.2);}
+  body.theme-night .dsw-fee__tbody tr.is-open::after{background:#78506d;color:#fff5e4;}
+  @media(max-width:480px){.dsw-fee__yearbar{align-items:flex-start;flex-direction:column;padding:14px;gap:10px;}.dsw-fee__yearbar select{width:100%;}}
+  .dsw-fee__yearbar select:focus-visible,.dsw-fee__field select:focus-visible,.dsw-fee__tbody tr:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 </style>
 
 <script src="layout.js?v=20260719-4"></script>
