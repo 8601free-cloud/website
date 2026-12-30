@@ -18,12 +18,16 @@
 
 <div id="site-header"></div>
 
-<section class="ops-page" aria-label="운영철칙">
+<section class="ops-page" aria-label="운영철학">
 
   <section class="ops-hero-block">
     <div class="ops-wrap">
       <div class="ops-hero-shell ops-reveal">
-        <div class="ops-hero-media" style="--hero-img:url('care-philosophy-back-view-vivid.png');">
+        <!-- 상단 사진은 PC와 모바일 각각 이곳에서 변경하세요. -->
+        <div class="ops-hero-media" style="
+          --hero-img: url('care-philosophy-back-view-vivid.png');
+          --hero-img-mobile: url('창가의 따뜻한 돌봄.png');
+        ">
           <div class="ops-hero-dim"></div>
           <div class="ops-hero-shine"></div>
 
@@ -159,11 +163,11 @@
 
             <div class="ops-accordion" role="list">
               <div class="ops-acc" role="listitem">
-                <button class="ops-acc__btn" type="button" aria-expanded="false">
+                <button class="ops-acc__btn" id="ops-acc-btn-1" type="button" aria-controls="ops-acc-panel-1" aria-expanded="true">
                   우리는 ‘안전’을 이렇게 지킵니다
                   <span class="ops-acc__chev" aria-hidden="true">＋</span>
                 </button>
-                <div class="ops-acc__panel" hidden>
+                <div class="ops-acc__panel" id="ops-acc-panel-1" role="region" aria-labelledby="ops-acc-btn-1">
                   <ul class="ops-bullets">
                     <li>어르신의 이동과 일상이 항상 시야 안에 있도록 살핍니다.</li>
                     <li>사고가 발생한 뒤 기록하는 것보다, 예방하는 데 더 집중합니다.</li>
@@ -173,11 +177,11 @@
               </div>
 
               <div class="ops-acc" role="listitem">
-                <button class="ops-acc__btn" type="button" aria-expanded="false">
+                <button class="ops-acc__btn" id="ops-acc-btn-2" type="button" aria-controls="ops-acc-panel-2" aria-expanded="false">
                   우리는 ‘일관성’을 이렇게 유지합니다
                   <span class="ops-acc__chev" aria-hidden="true">＋</span>
                 </button>
-                <div class="ops-acc__panel" hidden>
+                <div class="ops-acc__panel" id="ops-acc-panel-2" role="region" aria-labelledby="ops-acc-btn-2" hidden>
                   <ul class="ops-bullets">
                     <li>돌봄이 담당자에 따라 크게 달라지지 않도록 기준을 정리합니다.</li>
                     <li>교대가 바뀌어도 하루의 흐름이 자연스럽게 이어지도록 인수인계를 관리합니다.</li>
@@ -186,11 +190,11 @@
               </div>
 
               <div class="ops-acc" role="listitem">
-                <button class="ops-acc__btn" type="button" aria-expanded="false">
+                <button class="ops-acc__btn" id="ops-acc-btn-3" type="button" aria-controls="ops-acc-panel-3" aria-expanded="false">
                   우리는 ‘투명성’을 이렇게 실천합니다
                   <span class="ops-acc__chev" aria-hidden="true">＋</span>
                 </button>
-                <div class="ops-acc__panel" hidden>
+                <div class="ops-acc__panel" id="ops-acc-panel-3" role="region" aria-labelledby="ops-acc-btn-3" hidden>
                   <ul class="ops-bullets">
                     <li>상담 단계부터 이용 과정까지 필요한 내용을 분명하게 안내합니다.</li>
                     <li>빠른 대답보다 정확하고 책임 있는 설명을 우선합니다.</li>
@@ -384,8 +388,7 @@
       inset 0 1px 0 rgba(255,255,255,.5),
       0 14px 28px rgba(27, 35, 29, 0.10);
     transition: transform .32s ease, box-shadow .32s ease, filter .32s ease;
-    filter: saturate(1.28) contrast(1.12)
-     brightness(1.02) sharpen(1.02);
+    filter: none;
   }
 
   .ops-hero-media:hover{
@@ -393,7 +396,7 @@
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.54),
       0 22px 42px rgba(27, 35, 29, 0.14);
-    filter: saturate(1.18) contrast(1.08)brightness(1.01);
+    filter: none;
   }
 
   .ops-hero-dim{
@@ -1082,56 +1085,210 @@
   }
 </style>
 
+
+
+<style id="ops-responsive-polish">
+  /* 더수원 운영철학: 사진 전환, 가독성, 반응형 레이아웃 */
+  .ops-page, .ops-page * { box-sizing: border-box; }
+  .ops-page { padding-top: 8px; padding-bottom: clamp(36px, 6vw, 72px); }
+  .ops-page .ops-wrap { width: min(1160px, calc(100% - 40px)); }
+  .ops-page .ops-sec { padding: clamp(34px, 5vw, 62px) 0; }
+  .ops-page .ops-head { margin-bottom: 24px; }
+  .ops-page .ops-title { line-height: 1.34; letter-spacing: -.045em; text-shadow: none; word-break: keep-all; }
+  .ops-page .ops-lead { line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .ops-page .ops-hero-block { padding: 14px 0 8px; }
+  .ops-page .ops-hero-shell { padding: 12px; border-radius: 28px; }
+  .ops-page .ops-hero-media {
+    min-height: clamp(480px, 45vw, 570px);
+    background-image: var(--hero-img);
+    background-position: center center;
+    background-size: cover;
+    display: flex;
+    isolation: isolate;
+    align-items: center;
+    border-radius: 19px;
+    filter: none;
+  }
+  .ops-page .ops-hero-dim, .ops-page .ops-hero-shine { pointer-events: none; }
+  .ops-page .ops-hero-shine { opacity: .35; }
+  .ops-page .ops-hero-copy {
+    width: min(630px, 58%);
+    margin: 0 0 0 clamp(28px, 4.3vw, 54px);
+    padding: 36px 0;
+  }
+  .ops-page .ops-kicker {
+    max-width: 100%;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ops-page .ops-kicker::before { width: 7px; height: 7px; }
+  .ops-page .ops-hero-title { font-size: clamp(38px, 4.35vw, 58px); line-height: 1.17; letter-spacing: -.055em; word-break: keep-all; }
+  .ops-page .ops-hero-text { max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.78; word-break: keep-all; overflow-wrap: anywhere; }
+  .ops-page .ops-hero-tags { gap: 8px; margin-top: 24px; }
+  .ops-page .ops-hero-tag { min-height: 34px; padding: 6px 12px; font-size: 12px; box-shadow: none; }
+  body.theme-day .ops-page .ops-hero-dim {
+    background: linear-gradient(90deg,rgba(255,247,232,.91) 0%,rgba(255,242,224,.80) 31%,rgba(255,239,220,.37) 58%,rgba(255,239,220,.02) 100%) !important;
+  }
+  body.theme-night .ops-page .ops-hero-dim {
+    background: linear-gradient(90deg,rgba(14,12,33,.94) 0%,rgba(25,19,46,.82) 34%,rgba(33,24,52,.42) 59%,rgba(32,21,45,.04) 100%) !important;
+  }
+  body.theme-night .ops-page .ops-hero-text { color: #f5edf4 !important; }
+  body.theme-night .ops-page .ops-title, body.theme-night .ops-page .ops-hero-title {
+    text-shadow: 0 2px 14px rgba(9,7,26,.16);
+  }
+  body.theme-day .ops-page .ops-hero-title .ops-title-brand,
+  body.theme-night .ops-page .ops-hero-title .ops-title-brand {
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  .ops-page .ops-grid { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; margin-top: 24px; }
+  .ops-page .ops-card {
+    min-width: 0; min-height: 0; padding: 24px 19px 22px; border-radius: 20px;
+    display: flex; flex-direction: column;
+  }
+  .ops-page .ops-card-topline { height: 3px; opacity: .9; }
+  .ops-page .ops-icon { width: 50px; height: 50px; border-radius: 14px; margin-bottom: 15px; }
+  .ops-page .ops-icon svg { width: 25px; height: 25px; }
+  .ops-page .ops-card-title { font-size: 21px; line-height: 1.35; margin: 0 0 8px; }
+  .ops-page .ops-card-text { font-size: 15px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .ops-page .ops-panel { padding: clamp(24px, 3.2vw, 38px); border-radius: 26px; }
+  .ops-page .ops-two { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 30px; align-items: center; }
+  .ops-page .ops-two-left, .ops-page .ops-two-right { min-width: 0; padding: 0; margin: 0; }
+  .ops-page .ops-photo { height: auto; aspect-ratio: 4/4.4; object-fit: cover; border-radius: 19px; }
+  .ops-page .ops-cap { margin: 13px 3px 0; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+  .ops-page .ops-accordion { gap: 10px; margin-top: 22px; }
+  .ops-page .ops-acc { border-radius: 14px; }
+  .ops-page .ops-acc__btn { font-family: inherit; font-size: 15.5px; padding: 16px; gap: 10px; line-height: 1.45; word-break: keep-all; }
+  .ops-page .ops-acc__btn:focus-visible { outline: 2px solid var(--ops-gold); outline-offset: -3px; }
+  .ops-page .ops-acc__btn:focus:not(:focus-visible) { outline: none; }
+  .ops-page .ops-acc__chev { color: var(--ops-green); font-size: 21px; }
+  .ops-page .ops-acc__panel[hidden] { display: none !important; }
+  .ops-page .ops-acc__panel:not([hidden]) { animation: ops-panel-in .22s ease both; }
+  .ops-page .ops-bullets { font-size: 14.5px; line-height: 1.75; word-break: keep-all; }
+  @keyframes ops-panel-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+  .ops-page .ops-promise { padding: clamp(34px, 5vw, 58px) 24px; border-radius: 26px; }
+  .ops-page .ops-promise-text { line-height: 1.85; font-size: clamp(21px, 2.25vw, 29px); word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* 초기 화면 및 JS 미실행 환경에서는 언제나 콘텐츠 표시 */
+  .ops-page .ops-reveal { opacity: 1; transform: none; }
+  .ops-page.ops-reveal-ready .ops-reveal:not(.is-visible) { opacity: 0; transform: translateY(14px); }
+  .ops-page.ops-reveal-ready .ops-hero-shell { opacity: 1 !important; transform: none; }
+
+  @media (min-width: 769px) and (max-width: 1180px) {
+    .ops-page .ops-grid { grid-template-columns: repeat(6, minmax(0,1fr)); }
+    .ops-page .ops-card { grid-column: span 2; }
+    .ops-page .ops-card:nth-last-child(-n+2) { grid-column: span 3; }
+    .ops-page .ops-hero-copy { width: 65%; }
+  }
+  @media (max-width: 980px) {
+    .ops-page .ops-two { grid-template-columns: minmax(0,1fr); gap: 24px; }
+    .ops-page .ops-photo { aspect-ratio: 16/10; height: auto; }
+  }
+  @media (max-width: 768px) {
+    .ops-page .ops-wrap { width: calc(100% - 28px); }
+    .ops-page .ops-hero-shell { padding: 8px; border-radius: 23px; }
+    .ops-page .ops-hero-media {
+      /* 모바일 사진만 교체. 사진이 아직 없다면 style의 모바일 주소를 PC 주소로 지정하세요. */
+      background-image: var(--hero-img-mobile, var(--hero-img));
+      background-position: center bottom;
+      align-items: flex-start;
+      min-height: clamp(520px, 140vw, 680px);
+      border-radius: 16px;
+    }
+    .ops-page .ops-hero-copy { width: 100%; margin: 0; padding: 24px clamp(17px, 5vw, 30px) 28px; }
+    .ops-page .ops-kicker { font-size: clamp(9px, 2.8vw, 11px); letter-spacing: .08em; padding: 7px 9px; gap: 7px; margin-bottom: 16px; }
+    .ops-page .ops-hero-title { font-size: clamp(30px, 8vw, 44px); line-height: 1.18; }
+    .ops-page .ops-hero-text { margin-top: 14px; font-size: clamp(14px, 3.7vw, 17px); line-height: 1.68; max-width: 96%; }
+    .ops-page .ops-hero-text br { display: none; }
+    .ops-page .ops-hero-tags { margin-top: 17px; gap: 7px; }
+    .ops-page .ops-hero-tag { min-height: 30px; padding: 5px 10px; font-size: 11.5px; }
+    .ops-page .ops-hero-shine { display: none; }
+    .ops-page .ops-hero-dim { background: linear-gradient(180deg,rgba(255,250,244,.94) 0%,rgba(255,250,244,.85) 38%,rgba(255,250,244,.40) 65%,rgba(255,250,244,.02) 100%); }
+    body.theme-day .ops-page .ops-hero-dim {
+      background: linear-gradient(180deg,rgba(255,247,232,.96) 0%,rgba(255,241,226,.88) 38%,rgba(255,238,218,.43) 65%,rgba(255,232,210,.02) 100%) !important;
+    }
+    body.theme-night .ops-page .ops-hero-dim {
+      background: linear-gradient(180deg,rgba(16,13,37,.96) 0%,rgba(28,21,49,.90) 38%,rgba(32,23,49,.48) 65%,rgba(28,22,38,.05) 100%) !important;
+    }
+    .ops-page .ops-title { font-size: clamp(24px,6.1vw,33px); }
+    .ops-page .ops-lead { font-size: 15px; margin-top: 12px; }
+    .ops-page .ops-lead br { display: none; }
+    .ops-page .ops-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .ops-page .ops-card:last-child { grid-column: 1/-1; }
+    .ops-page .ops-panel { padding: 19px; }
+    .ops-page .ops-acc__btn { font-size: 14px; }
+    .ops-page .ops-cap { font-size: 13px; }
+  }
+  @media (max-width: 540px) {
+    .ops-page .ops-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .ops-page .ops-card { display: grid; grid-template-columns: 44px minmax(0,1fr); grid-template-rows: auto auto; column-gap: 13px; padding: 17px 15px 17px 17px; align-items: start; border-radius: 16px; }
+    .ops-page .ops-card .ops-icon { grid-column: 1; grid-row: 1/span 2; width: 44px; height: 44px; margin: 1px 0 0; border-radius: 12px; }
+    .ops-page .ops-card .ops-icon svg { width: 23px; height: 23px; }
+    .ops-page .ops-card-title { grid-column: 2; font-size: 19px; margin: 0 0 4px; }
+    .ops-page .ops-card-text { grid-column: 2; font-size: 14px; line-height: 1.7; }
+    .ops-page .ops-card-topline { width: 3px; height: 100%; }
+    .ops-page .ops-panel { padding: 18px 15px; border-radius: 21px; }
+    .ops-page .ops-photo { aspect-ratio: 4/3; border-radius: 15px; }
+    .ops-page .ops-promise { padding: 31px 16px; border-radius: 21px; }
+    .ops-page .ops-promise-text { font-size: clamp(18px, 4.9vw, 21px); }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .ops-page .ops-hero-shell:hover, .ops-page .ops-hero-media:hover,
+    .ops-page .ops-card:hover, .ops-page .ops-icon:hover, .ops-page .ops-card:hover .ops-icon,
+    .ops-page .ops-panel:hover, .ops-page .ops-photo:hover, .ops-page .ops-promise:hover,
+    .ops-page .ops-acc:hover, .ops-page .ops-hero-tag:hover { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ops-page *, .ops-page *::before, .ops-page *::after { transition: none !important; animation: none !important; }
+    .ops-page.ops-reveal-ready .ops-reveal { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+
 <script>
 (function(){
   const root = document.querySelector('.ops-page');
   if (!root) return;
 
-  const accBtns = root.querySelectorAll('.ops-acc__btn');
-
-  accBtns.forEach((btn) => {
+  // 독립적으로 열고 닫는 아코디언: 연속 클릭/회전에도 타이머 충돌 없음
+  root.querySelectorAll('.ops-acc__btn').forEach((btn) => {
     if (btn.dataset.opsBound === '1') return;
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel || !root.contains(panel)) return;
     btn.dataset.opsBound = '1';
-
-    const panel = btn.parentElement.querySelector('.ops-acc__panel');
-    if (!panel) return;
-
-    panel.style.overflow = 'hidden';
-    panel.style.transition = 'max-height .22s ease';
-    panel.style.maxHeight = '0px';
-
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
-
-      if (!expanded) {
-        panel.hidden = false;
-        requestAnimationFrame(() => {
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-        });
-      } else {
-        panel.style.maxHeight = '0px';
-        setTimeout(() => {
-          panel.hidden = true;
-        }, 220);
-      }
+    panel.hidden = btn.getAttribute('aria-expanded') !== 'true';
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(next));
+      panel.hidden = !next;
     });
   });
 
-  const items = root.querySelectorAll('.ops-reveal');
-
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+  // 첫 화면은 즉시 표시하고 아래 콘텐츠만 스크롤에 따라 자연스럽게 노출
+  const items = Array.from(root.querySelectorAll('.ops-reveal'));
+  if ('IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('ops-reveal-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          target.classList.add('is-visible');
+          observer.unobserve(target);
         }
       });
-    }, { threshold: 0.12 });
-
-    items.forEach((el) => io.observe(el));
+    }, { threshold: 0.04, rootMargin: '0px 0px 32px 0px' });
+    items.forEach((el) => {
+      if (el.classList.contains('ops-hero-shell')) el.classList.add('is-visible');
+      else observer.observe(el);
+    });
   } else {
     items.forEach((el) => el.classList.add('is-visible'));
   }
