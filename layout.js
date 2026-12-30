@@ -1,7 +1,7 @@
-/* THE SUWON shared layout · 20261228-v3 */
+/* THE SUWON shared layout · 20261230-v4 */
 (function () {
-  if (window.__dswSharedLayoutVersion === '20261228-v3') return;
-  window.__dswSharedLayoutVersion = '20261228-v3';
+  if (window.__dswSharedLayoutVersion === '20261230-v4') return;
+  window.__dswSharedLayoutVersion = '20261230-v4';
 /* 로고 주소 설정: 실제 헤더는 이 layout.js에서 생성됩니다. */
 const DSW_BRAND_ASSETS = Object.freeze({
   dayLogo: 'logo.png',
@@ -1061,7 +1061,7 @@ function getCommonHeaderMarkup() {
       <div class="nav-item has-dropdown"><a href="입소안내.html" class="nav-link">이용안내</a><div class="dropdown-menu"><a href="입소안내.html">입소 안내</a><a href="비용안내.html">비용 안내</a><a href="FAQ.html">자주 묻는 질문</a></div></div>
       <div class="nav-item has-dropdown"><a href="건강관리.html" class="nav-link">프로그램</a><div class="dropdown-menu"><a href="건강관리.html">건강관리</a><a href="인지활동.html">인지활동</a><a href="정서 사회교류.html">정서·사회교류</a><a href="주간일정표.html">주간 일정표</a></div></div>
       <div class="nav-item has-dropdown"><a href="공지사항.html" class="nav-link">소식</a><div class="dropdown-menu"><a href="공지사항.html">공지사항</a><a href="활동사진.html">활동사진</a></div></div>
-      <div class="nav-item has-dropdown"><a href="상담안내.html" class="nav-link">상담</a><div class="dropdown-menu"><a href="상담안내.html">상담 안내</a><a href="문의하기.html">문의하기</a></div></div>
+      <a href="상담안내.html">상담 및 문의</a>
     </nav>
   </div></div>
   <div class="floating-buttons" aria-label="빠른 상담 메뉴">
@@ -1083,6 +1083,17 @@ function getCommonFooterMarkup() {
 }
 
 function initCommonDesign() {
+  // 정적 헤더에 남아 있는 이전 상담 드롭다운도 단일 메뉴로 통합합니다.
+  document.querySelectorAll('.top-nav .nav-item.has-dropdown').forEach(item => {
+    const link = item.querySelector(':scope > a');
+    if (!link) return;
+    const filename = decodeURIComponent(new URL(link.href, location.href).pathname.split('/').pop() || '');
+    if (filename !== '상담안내.html') return;
+    const direct = document.createElement('a');
+    direct.href = link.getAttribute('href');
+    direct.textContent = '상담 및 문의';
+    item.replaceWith(direct);
+  });
   // The static fragment and dynamically injected header use the same structure.
   document.querySelectorAll('.dsw-logo-day').forEach(image => { image.setAttribute('src', DSW_BRAND_ASSETS.dayLogo); });
   document.querySelectorAll('.dsw-logo-night').forEach(image => { image.setAttribute('src', DSW_BRAND_ASSETS.nightLogo); });

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상담 및 문의 | 더수원 어르신 통합케어</title>
+<meta name="description" content="더수원 요양원·주간보호 입소, 이용요금 및 시설 방문 상담 안내.">
+<meta property="og:title" content="상담 및 문의 | 더수원 어르신 통합케어">
+<meta property="og:description" content="더수원 요양원·주간보호 입소, 이용요금 및 시설 방문 상담 안내.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="layout.css?v=20260719-5">
+<style>
+
+/* 공통 레이아웃을 수정하지 않고 이 페이지에만 적용 */
+.dsw-service-page{
+  --ink:#3b2c32;--muted:#745d64;--accent:#a95050;--gold:#985d31;
+  --line:rgba(109,70,75,.18);--surface:linear-gradient(145deg,rgba(255,253,248,.96),rgba(250,237,224,.91));
+  --subsurface:rgba(255,250,244,.65);--shadow:0 22px 55px rgba(91,58,67,.12);
+  --button:linear-gradient(125deg,#a95050,#a3583c);--button-ink:#fffaf6;
+  --hero:linear-gradient(112deg,rgba(255,253,248,.95),rgba(250,226,205,.78));--rule:rgba(169,80,80,.2);
+  max-width:1120px;margin:0 auto;padding:60px 24px 100px;
+  font-family:"Pretendard","Noto Sans KR",sans-serif;color:var(--ink);
+}
+body.theme-night .dsw-service-page {
+  --ink:#fff3e5;--muted:#d4c9dc;--accent:#f0bd89;--gold:#f3cc94;
+  --line:rgba(235,207,216,.17);--surface:linear-gradient(145deg,rgba(48,39,73,.96),rgba(28,25,52,.97));
+  --subsurface:rgba(145,104,145,.10);--shadow:0 22px 58px rgba(5,4,19,.32);
+  --button:linear-gradient(120deg,#f1c68c,#e3a78a);--button-ink:#322236;
+  --hero:radial-gradient(ellipse at 100% 5%,rgba(196,111,142,.18),transparent 62%),linear-gradient(112deg,#2c253f,#1c1932);--rule:rgba(246,198,153,.2);
+}
+.dsw-service-page *, .dsw-service-page *::before,.dsw-service-page *::after{box-sizing:border-box}
+.dsw-sp-head{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:27px;background:var(--hero);box-shadow:var(--shadow);padding:36px 40px 35px;margin-bottom:24px}
+.dsw-sp-head:before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:3px;background:linear-gradient(180deg,var(--accent),transparent);border-radius:0 4px 4px 0}
+.dsw-sp-eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.13em;margin:0 0 13px}
+.dsw-service-page h1{font-size:clamp(36px,5vw,52px);font-weight:850;letter-spacing:-.055em;line-height:1.15;margin:0;color:var(--ink);word-break:keep-all}
+.dsw-sp-lead{margin:13px 0 0;color:var(--muted);font-size:17px;line-height:1.75;word-break:keep-all}
+.dsw-sp-card{border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.dsw-service-page a{color:inherit;text-decoration:none}
+.dsw-service-page a:focus-visible,.dsw-service-page summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.dsw-sp-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 22px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--subsurface);color:var(--ink)!important;font-size:15px;font-weight:750;text-align:center;line-height:1.35;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.dsw-sp-button--main{background:var(--button);color:var(--button-ink)!important;border-color:transparent;box-shadow:0 8px 20px rgba(115,67,65,.14)}
+@media(hover:hover){.dsw-sp-button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(74,45,63,.16)}}
+.dsw-sp-arrow{font-size:18px;font-weight:600}
+.dsw-sp-inline{font-size:15px;font-weight:750;color:var(--accent)!important;text-underline-offset:4px}
+.dsw-sp-note{font-size:14px;color:var(--muted);margin:0;line-height:1.75;word-break:keep-all}
+.dsw-sp-side-link{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 28px;border:1px solid var(--line);border-radius:18px;background:var(--subsurface);margin-top:24px}
+.dsw-sp-side-link strong{display:block;font-size:18px;letter-spacing:-.025em;color:var(--ink);margin-bottom:5px;font-weight:800}
+.dsw-sp-side-link .dsw-sp-arrow{color:var(--gold);flex-shrink:0}
+@media(max-width:768px){
+  .dsw-service-page{padding:20px 15px 110px}
+  .dsw-sp-head{padding:26px 23px;border-radius:21px;margin-bottom:16px}
+  .dsw-sp-eyebrow{font-size:11px;letter-spacing:.11em;margin-bottom:10px}
+  .dsw-service-page h1{font-size:36px}
+  .dsw-sp-lead{font-size:15px;margin-top:10px}
+  .dsw-sp-card{border-radius:20px}
+  .dsw-sp-side-link{padding:20px 18px;margin-top:16px;gap:10px}
+  .dsw-sp-side-link strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.dsw-service-page *{transition:none!important}}
+
+.dsw-contact-main{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.dsw-contact-call{padding:31px 32px 32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.dsw-contact-call h2,.dsw-contact-info h2,.dsw-contact-links h2{font-size:20px;margin:0 0 12px;color:var(--ink);font-weight:830;letter-spacing:-.035em;word-break:keep-all}
+.dsw-contact-number{display:block;font-size:clamp(37px,5.2vw,59px);line-height:1.05;letter-spacing:-.06em;color:var(--ink);font-weight:870;margin:8px 0 15px;font-variant-numeric:tabular-nums}
+.dsw-contact-call .dsw-sp-button{margin-top:22px;min-width:178px}
+.dsw-contact-info{padding:29px 27px}
+.dsw-contact-info ul{display:grid;gap:0;padding:0;margin:0;list-style:none}
+.dsw-contact-info li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted);display:flex;align-items:flex-start;gap:11px;word-break:keep-all}
+.dsw-contact-info li:last-child{border-bottom:0}
+.dsw-contact-info li::before{content:"";width:7px;height:7px;margin-top:7px;border-radius:2px;flex:none;background:var(--accent)}
+.dsw-contact-info .dsw-sp-note{font-size:13px;margin-top:12px}
+.dsw-contact-links{margin-top:24px;display:grid;gap:11px}
+.dsw-topic{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 23px;border-radius:17px;background:var(--subsurface);border:1px solid var(--line)}
+.dsw-topic strong{display:block;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:4px;letter-spacing:-.025em}
+.dsw-topic .dsw-sp-arrow{color:var(--gold)}
+@media(max-width:768px){
+  .dsw-contact-main{grid-template-columns:1fr;gap:13px}
+  .dsw-contact-call{padding:25px 22px}
+  .dsw-contact-number{font-size:45px}
+  .dsw-contact-call .dsw-sp-button{width:100%;margin-top:19px}
+  .dsw-contact-info{padding:23px 21px}
+  .dsw-contact-links{margin-top:21px}
+  .dsw-topic{padding:18px 19px;gap:12px}
+}
+
+/* 방문 장소 선택 */
+.dsw-contact-visitgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.dsw-visit-label{display:block;color:var(--accent);font-size:13px;font-weight:750;margin-top:9px}
+@media(max-width:768px){.dsw-contact-visitgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="dsw-service-page" aria-label="상담 및 문의">
+  <header class="dsw-sp-head">
+    <p class="dsw-sp-eyebrow">THE SUWON CARE CONSULTATION</p>
+    <h1>상담 및 문의</h1>
+    <p class="dsw-sp-lead">어떤 돌봄이 필요한지, 어디서부터 준비해야 하는지 편안하게 문의해 주세요.</p>
+  </header>
+  <div class="dsw-contact-main">
+    <section class="dsw-sp-card dsw-contact-call">
+      <h2>더수원 대표 상담전화</h2>
+      <span class="dsw-contact-number">1666-8853</span>
+      <p class="dsw-sp-note">요양원 입소, 주간보호 이용, 시설 방문 일정과 비용을 전화로 상담하실 수 있습니다.</p>
+      <a class="dsw-sp-button dsw-sp-button--main" href="tel:16668853" data-track-click="phone_click" aria-label="1666-8853 전화 상담">전화 상담하기 <span class="dsw-sp-arrow" aria-hidden="true">→</span></a>
+    </section>
+    <section class="dsw-sp-card dsw-contact-info">
+      <h2>이런 내용을 상담해 드려요</h2>
+      <ul>
+        <li>요양원 입소와 주간보호 이용 중 적합한 돌봄</li>
+        <li>장기요양등급과 예상 이용요금</li>
+        <li>어르신의 생활 상태와 돌봄 필요 사항</li>
+        <li>이용 가능 여부와 시설 방문 일정</li>
+      </ul>
+      <p class="dsw-sp-note">장기요양등급이 아직 없으셔도 상담하실 수 있습니다.</p>
+    </section>
+  </div>
+  <section class="dsw-contact-links" aria-label="상담 전 확인할 정보">
+    <h2>상담 전 확인하시면 좋아요</h2>
+    <a href="입소안내.html" class="dsw-topic">
+      <div><strong>입소 · 이용 안내</strong><p class="dsw-sp-note">서비스 이용 절차 및 준비 서류</p></div><span class="dsw-sp-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="비용안내.html" class="dsw-topic">
+      <div><strong>비용 안내</strong><p class="dsw-sp-note">수가, 비급여 항목과 월 예상 본인부담금</p></div><span class="dsw-sp-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+  <section class="dsw-contact-links dsw-contact-visit" aria-label="시설 방문 상담 위치">
+    <h2>방문 상담 위치</h2>
+    <div class="dsw-contact-visitgrid">
+      <a href="https://map.naver.com/p/entry/place/2041796109" class="dsw-topic" target="_blank" rel="noopener noreferrer" data-track-click="daycare_map_click">
+        <div><strong>더수원 주간보호</strong><p class="dsw-sp-note">수원시 팔달구 정조로 804, 5층</p><span class="dsw-visit-label">네이버 지도 열기</span></div>
+        <span class="dsw-sp-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://map.naver.com/p/entry/place/1286446205" class="dsw-topic" target="_blank" rel="noopener noreferrer" data-track-click="nursing_map_click">
+        <div><strong>더수원 요양원</strong><p class="dsw-sp-note">수원시 팔달구 중부대로125번길 14</p><span class="dsw-visit-label">네이버 지도 열기</span></div>
+        <span class="dsw-sp-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=20261230-4"></script>
+</body>
+</html>
