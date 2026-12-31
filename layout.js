@@ -1,7 +1,7 @@
-/* THE SUWON shared layout · 20261231-v1 */
+/* THE SUWON shared layout · 20261231-v2 */
 (function () {
-  if (window.__dswSharedLayoutVersion === '20261231-v1') return;
-  window.__dswSharedLayoutVersion = '20261231-v1';
+  if (window.__dswSharedLayoutVersion === '20261231-v2') return;
+  window.__dswSharedLayoutVersion = '20261231-v2';
 /* 로고 주소 설정: 실제 헤더는 이 layout.js에서 생성됩니다. */
 const DSW_BRAND_ASSETS = Object.freeze({
   dayLogo: 'logo.png',
@@ -1061,7 +1061,7 @@ function getCommonHeaderMarkup() {
       <div class="nav-item has-dropdown"><a href="입소안내.html" class="nav-link">이용안내</a><div class="dropdown-menu"><a href="입소안내.html">입소 안내</a><a href="비용안내.html">비용 안내</a><a href="FAQ.html">자주 묻는 질문</a></div></div>
       <div class="nav-item has-dropdown"><a href="건강관리.html" class="nav-link">프로그램</a><div class="dropdown-menu"><a href="건강관리.html">건강관리</a><a href="인지활동.html">인지활동</a><a href="정서 사회교류.html">정서·사회교류</a><a href="주간일정표.html">주간 일정표</a></div></div>
       <div class="nav-item has-dropdown"><a href="공지사항.html" class="nav-link">소식</a><div class="dropdown-menu"><a href="공지사항.html">공지사항</a><a href="영상소식.html">영상소식</a></div></div>
-      <div class="nav-item has-dropdown"><a href="상담 및 문의.html" class="nav-link">상담</a><div class="dropdown-menu"><a href="상담안내.html">상담 안내</a><a href="문의하기.html">문의하기</a></div></div>
+      <a href="상담 및 문의.html">상담·문의</a>
     </nav>
   </div></div>
   <div class="floating-buttons" aria-label="빠른 상담 메뉴">
@@ -1092,6 +1092,17 @@ function initCommonDesign() {
     if (filename !== '활동사진.html') return;
     link.setAttribute('href', '영상소식.html');
     link.textContent = '영상소식';
+  });
+  // The consultation pages are now merged. Upgrade any older static dropdown.
+  document.querySelectorAll('.top-nav > .nav-item.has-dropdown').forEach(item => {
+    const link = item.querySelector('.nav-link[href]');
+    if (!link) return;
+    const filename = decodeURIComponent(new URL(link.href, location.href).pathname.split('/').pop() || '');
+    if (!['상담안내.html', '문의하기.html', '상담 및 문의.html'].includes(filename)) return;
+    const directLink = document.createElement('a');
+    directLink.href = '상담 및 문의.html';
+    directLink.textContent = '상담·문의';
+    item.replaceWith(directLink);
   });
   const current = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
   document.querySelectorAll('.top-nav a[href]').forEach(link => {
