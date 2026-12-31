@@ -1,7 +1,7 @@
-/* THE SUWON shared layout · 20261231-v2 */
+/* THE SUWON shared layout · 20261231-v3 */
 (function () {
-  if (window.__dswSharedLayoutVersion === '20261231-v2') return;
-  window.__dswSharedLayoutVersion = '20261231-v2';
+  if (window.__dswSharedLayoutVersion === '20261231-v3') return;
+  window.__dswSharedLayoutVersion = '20261231-v3';
 /* 로고 주소 설정: 실제 헤더는 이 layout.js에서 생성됩니다. */
 const DSW_BRAND_ASSETS = Object.freeze({
   dayLogo: 'logo.png',
@@ -1053,7 +1053,7 @@ function getCommonHeaderMarkup() {
         <img src="${DSW_BRAND_ASSETS.dayLogo}" alt="더수원 낮 로고" class="site-brand-logo dsw-logo-day" width="145" height="145" decoding="async">
         <img src="${DSW_BRAND_ASSETS.nightLogo}" alt="더수원 밤 로고" class="site-brand-logo dsw-logo-night" width="145" height="145" decoding="async" onerror="this.onerror=null;this.src='${DSW_BRAND_ASSETS.dayLogo}';">
       </span>
-      <span class="site-brand-label"><span class="site-brand-text">더수원</span><span class="site-brand-caption">주간보호 · 요양원</span></span>
+      <span class="site-brand-label"><span class="site-brand-text" style="font-size:clamp(1.0625rem,2.2vw,1.875rem);letter-spacing:.035em;white-space:nowrap">THE SUWON</span><span class="site-brand-caption" style="font-size:clamp(.6875rem,1.1vw,.8125rem);letter-spacing:0;white-space:nowrap">주간보호 · 요양원 통합케어</span></span>
     </a>
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="index.html">홈</a>
@@ -1086,6 +1086,19 @@ function initCommonDesign() {
   // The static fragment and dynamically injected header use the same structure.
   document.querySelectorAll('.dsw-logo-day').forEach(image => { image.setAttribute('src', DSW_BRAND_ASSETS.dayLogo); });
   document.querySelectorAll('.dsw-logo-night').forEach(image => { image.setAttribute('src', DSW_BRAND_ASSETS.nightLogo); });
+  // Synchronize older static brand labels while preserving the day/night theme colors.
+  document.querySelectorAll('.site-brand .site-brand-text').forEach(label => {
+    label.textContent = 'THE SUWON';
+    label.style.fontSize = 'clamp(1.0625rem, 2.2vw, 1.875rem)';
+    label.style.letterSpacing = '.035em';
+    label.style.whiteSpace = 'nowrap';
+  });
+  document.querySelectorAll('.site-brand .site-brand-caption').forEach(label => {
+    label.textContent = '주간보호 · 요양원 통합케어';
+    label.style.fontSize = 'clamp(.6875rem, 1.1vw, .8125rem)';
+    label.style.letterSpacing = '0';
+    label.style.whiteSpace = 'nowrap';
+  });
   // Keep older static navigation fragments in sync with the current shared menu.
   document.querySelectorAll('.top-nav a[href]').forEach(link => {
     const filename = decodeURIComponent(new URL(link.href, location.href).pathname.split('/').pop() || '');
@@ -1346,3 +1359,6 @@ window.DSWCare = Object.freeze({
 Object.assign(window, { initLayout, openAdmissionTabFromUrl, injectFavicon, injectAdminNavStyle, initAdminNavAuth, injectTrackingScript, getStoredCareType, hasCompletedCareAssessment, updateThemeColor, applyCareTheme, getCareQuestions, getCareRecommendation, saveCareResult, getCareResetMarkup, getCareModalMarkup, injectCareAssessmentMarkup, initCareAssessment, startCareAssessmentEarly, getCommonHeaderMarkup, getCommonFooterMarkup, initCommonDesign, initCommonLayout });
 
 })();
+
+
+
